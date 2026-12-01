@@ -1,4 +1,4 @@
-# Kord AI
+# Muna
 
 A powerful, multi-device WhatsApp bot built with Baileys. Fast to set up and easy to deploy.
 
@@ -8,8 +8,8 @@ A powerful, multi-device WhatsApp bot built with Baileys. Fast to set up and eas
 
 ## ⭐️ Star & Fork
 
-- [Star the repository](https://github.com/M3264/Kord-Ai)
-- [Fork it here](https://github.com/M3264/Kord-Ai/fork)
+- [Star the repository](https://github.com/callmidavid/muna)
+- [Fork it here](https://github.com/callmidavid/muna/fork)
 
 ---
 
@@ -43,7 +43,7 @@ If you encounter any issue, reach out directly:
 
 - **WhatsApp Chat Group**  
   [Join Group](https://chat.whatsapp.com/GXUhk1vRI5nL5E2wjJOMqC)
- 
+
 - **WhatsApp Channel**  
   [Join Now](https://whatsapp.com/channel/0029VaghjWRHVvTh35lfZ817)
 
