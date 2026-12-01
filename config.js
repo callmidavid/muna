@@ -1,0 +1,43 @@
+// const toBool = (x) => x == 'true'
+const { existsSync } = require('fs')
+if (existsSync('config.env')) require('dotenv').config({ path: './config.env' })
+
+module.exports = {
+    SESSION_ID: process.env.SESSION_ID || 'kord_ai-3MqT3qaQXBkcqcq2',
+    OWNER_NUMBER: process.env.OWNER_NUMBER || '2347086613483',
+    OWNER_USERNAME: process.env.OWNER_USERNAME || 'Dave 🦅',
+    WORKTYPE: process.env.WORKTYPE || "private",
+    PREFIX: process.env.PREFIX || "[-/]",
+    ALWAYS_ONLINE: process.env.ALWAYS_ONLINE || "on",
+    MONGODB_URI: process.env.MONGODB_URI || '',
+    STATUS_VIEW: process.env.STATUS_VIEW || "off",
+    SAVE_STATUS: process.env.SAVE_STATUS || "off",
+    ERROR_MSG: process.env.ERROR_MSG || true,
+    TIMEZONE: process.env.TIMEZONE || "Africa/Lagos",
+    CAPTION: process.env.CAPTION || "",
+    STICKER_PACKNAME: process.env.STICKER_PACKNAME || "Muna",
+    STICKER_AUTHOR: process.env.STICKER_AUTHOR || "Dave",
+    BOT_PRESENCE: process.env.BOT_PRESENCE || "available",
+    REACT: process.env.REACT || false,
+    READ_MESSAGE: process.env.READ_MESSAGE || "off",
+    OWNER_NAME: process.env.OWNER_NAME || '',
+    BOT_NAME: process.env.BOT_NAME || "Muna",
+    ANTIDELETE: process.env.ANTIDELETE || "on",
+    ANTIDELETE_INCHAT: process.env.ANTIDELETE_INCHAT || "off",
+    AUDIO_DATA: process.env.AUDIO_DATA || "Muna;🤍",
+    SUDO: process.env.SUDO || '',
+    REJECT_CALL: process.env.REJECT_CALL || "off",
+    WARNCOUNT: process.env.WARNCOUNT || "4",
+    LANG_CODE: process.env.LANG_CODE || "en",
+    VV_CMD: process.env.VV_CMD || "🔹",
+    RES_TYPE: process.env.RES_TYPE || "poll",
+    CMD_REACT: process.env.CMD_REACT || "off",
+    MODS: process.env.MODS || '',
+    LIKE_STATUS: process.env.LIKE_STATUS || "off",
+    STATUS_EMOJI: process.env.STATUS_EMOJI || "👀,🤍,🥏",
+    STARTUP_MSG: process.env.STARTUP_MSG || "on",
+    ANTI_EDIT: process.env.ANTI_EDIT || "on",
+    ANTI_EDIT_IN_CHAT: process.env.ANTI_EDIT_IN_CHAT || "off",
+    WARNCOUNT: process.env.WARNCOUNT || "4",
+    MENU_IMAGE: process.env.MENU_IMAGE || ""
+}
