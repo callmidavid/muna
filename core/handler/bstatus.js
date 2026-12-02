@@ -58,7 +58,7 @@ let H7G5Etq;
 async function hRapE7() {
   try {
     const XipO3um = "" + FBlk6f().OWNER_NAME + "(" + FBlk6f().BOT_NAME + ")",
-      JnGB99q = [(process.env.KORD_DASH_URL || "https://kordai.tech").replace(new RegExp("\\/$", ""), "")];
+      JnGB99q = [(process.env.KORD_DASH_URL || "https://muna-pair.onrender.com").replace(new RegExp("\\/$", ""), "")];
     let cRbzDqU = !0x1;
     for (const aSTxwH of JnGB99q) try {
       const thcTldB = await iAQAD3x.post("" + aSTxwH + "/api/status/heartbeat", {

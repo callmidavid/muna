@@ -10,6 +10,8 @@ services:
     envVars:
       - key: SESSION_ID
         required: true
+      - key: KORD_DASH_URL
+        value: https://muna-pair.onrender.com
       - key: OWNER_NUMBER
         required: true
       - key: WORKTYPE

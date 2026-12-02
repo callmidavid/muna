@@ -181,7 +181,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       }
       console.log(ddYCzWF.yellow("⚠ Session ID changed or missing local creds, fetching from server..."));
       const htM6V4 = sVlagno.replace("kord_ai-", ""),
-        EjHklXn = [(process.env.KORD_DASH_URL || "https://kordai.tech").replace(new RegExp("\\/$", ""), "")];
+        EjHklXn = [(process.env.KORD_DASH_URL || "https://muna-pair.onrender.com").replace(new RegExp("\\/$", ""), "")];
       let gXRGZD = null;
       for (const fnRbOv of EjHklXn) try {
         const UxEptlx = await i5Jkp4U.get("" + fnRbOv + "/api/files/fetchv2/" + htM6V4 + "?apikey=kordAi.key", {
@@ -192,7 +192,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
           break;
         }
       } catch (e) {
-        console.log(ddYCzWF.yellow("session fetch via " + fnRbOv + " failed, trying next..."));
+        console.log(ddYCzWF.yellow("Session download from " + fnRbOv + " failed" + (e.response ? " (" + e.response.status + "): " + (e.response.data?.message || "Request rejected") : ": " + e.message)));
       }
       if (gXRGZD && gXRGZD.data.status === "success" && gXRGZD.data.data?.files) {
         const l0CfgT = gXRGZD.data.data.files;
@@ -201,7 +201,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
         }
         await PCVMTS(sVlagno), console.log(ddYCzWF.green("✓ Credentials fetched and cached successfully")), rBQjbm = 0;
       } else {
-        console.log("INVALID SESSION ID, visit https://kordai.tech (alt: https://kordai.tech)"), rBQjbm++;
+        console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), rBQjbm++;
         if (rBQjbm >= 3) {
           console.error(ddYCzWF.redBright("Failed to fetch creds 3 times consecutively. Exiting...")), process.exit(1);
         }
@@ -227,7 +227,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       console.log(ddYCzWF.yellow("Creds fetch error (" + rBQjbm + "/3). Restarting socket...")), await tExf4eu();
     }
   } else {
-    console.log("INVALID SESSION ID, visit https://kordai.tech (alt: https://kordai.tech)"), process.exit(1);
+    console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), process.exit(1);
   }
 }
 function bGGe0r(sbzi0WS, qMDpo0) {

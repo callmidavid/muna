@@ -17,6 +17,11 @@
       "description": "Session ID gotten from pair web: https://kord-ai.web.id/session",
       "required": true
     },
+    "KORD_DASH_URL": {
+      "description": "Pairing service URL",
+      "value": "https://muna-pair.onrender.com",
+      "required": false
+    },
     "OWNER_NUMBER": {
       "description": "Owner number of user with country code",
       "required": true
