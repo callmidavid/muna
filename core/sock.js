@@ -44,6 +44,18 @@ function osyJJim(wNry6ty, sbzi0WS, qMDpo0) {
       return sbzi0WS * qMDpo0;
   }
 }
+async function getBaileysVersion() {
+  const baileys = await import("baileys");
+  if (typeof baileys.fetchLatestBaileysVersion !== "function") {
+    throw new Error("The installed Baileys package does not expose fetchLatestBaileysVersion");
+  }
+  const result = await baileys.fetchLatestBaileysVersion();
+  if (!result || !Array.isArray(result.version) || result.version.length !== 3 ||
+      !result.version.every(Number.isInteger)) {
+    throw new Error("Baileys did not return a valid WhatsApp Web version");
+  }
+  return result;
+}
 const gXRGZD = require("node-cache"),
   fnRbOv = require("pino"),
   i5Jkp4U = require("axios"),
@@ -340,7 +352,7 @@ const tExf4eu = async () => {
       {
         version: ynPBRM,
         isLatest: Algi89q
-      } = await osyJJim();
+      } = await getBaileysVersion();
     if (zM8oQK || OKF16d) {
       return;
     }
