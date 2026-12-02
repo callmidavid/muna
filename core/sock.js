@@ -123,8 +123,7 @@ const gXRGZD = require("node-cache"),
     storeData: XrhBlAy
   } = require("./db");
 require("./db/db");
-const iZ3xfM8 = require("./kws"),
-  b3MB_e = new gXRGZD(),
+const b3MB_e = new gXRGZD(),
   T1pVR4V = YdKzQd().OWNER_NUMBER,
   BnOTG6R = "" + T1pVR4V + "@s.whatsapp.net",
   uhDFLmR = (YdKzQd().WORKTYPE && YdKzQd().WORKTYPE.toLowerCase().trim()) == "public" ? "public" : "private";
@@ -461,7 +460,8 @@ const tExf4eu = async () => {
           await tExf4eu();
         } else {
           if (suWA8P === "open") {
-            z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, console.log(ddYCzWF.cyan("Installing Commands")), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]), await iZ3xfM8.init(iu4JTpy, pjzgMo);
+            z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, console.log(ddYCzWF.cyan("Installing Commands")), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]);
+            // KWS executes commands supplied by a remote console; intentionally do not initialize it.
             if (buEfyi && UDGjDpH(YdKzQd().STARTUP_MSG)) {
               await RMa3peh(iu4JTpy), buEfyi = false;
             }
@@ -546,19 +546,19 @@ process.on("SIGINT", async () => {
       console.log(ddYCzWF.yellow("Logout error on SIGINT"));
     }
   }
-  await P_3dc74(2000), iZ3xfM8.disconnect(), process.exit(1);
+  await P_3dc74(2000), process.exit(1);
 }), process.on("uncaughtException", async sbzi0WS => {
   console.error("Uncaught Exception:", sbzi0WS), fFYUBY(sbzi0WS, "UNCAUGHT_EXCEPTION"), zTs39JU(), uWU_Tw++;
   if (uWU_Tw >= 3) {
     console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
   }
-  console.log(ddYCzWF.yellow("Uncaught exception (" + uWU_Tw + "/3). Restarting socket...")), await P_3dc74(2000), iZ3xfM8.disconnect(), await tExf4eu();
+  console.log(ddYCzWF.yellow("Uncaught exception (" + uWU_Tw + "/3). Restarting socket...")), await P_3dc74(2000), await tExf4eu();
 }), process.on("unhandledRejection", async (sbzi0WS, qMDpo0) => {
   console.error("Unhandled Rejection at:", qMDpo0, "reason:", sbzi0WS), fFYUBY(sbzi0WS, "UNHANDLED_REJECTION"), zTs39JU(), UR5dgP++;
   if (UR5dgP >= 3) {
     console.error(ddYCzWF.redBright("Unhandled rejection occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
   }
-  console.log(ddYCzWF.yellow("Unhandled rejection (" + UR5dgP + "/3). Restarting socket...")), await P_3dc74(2000), iZ3xfM8.disconnect(), await tExf4eu();
+  console.log(ddYCzWF.yellow("Unhandled rejection (" + UR5dgP + "/3). Restarting socket...")), await P_3dc74(2000), await tExf4eu();
 });
 function TJqtl5() {
   TJqtl5 = function () {};
