@@ -57,12 +57,16 @@ async function getBaileysApi() {
         useMultiFileAuthState: mod.useMultiFileAuthState || api.useMultiFileAuthState,
         makeCacheableSignalKeyStore: mod.makeCacheableSignalKeyStore || api.makeCacheableSignalKeyStore,
         fetchLatestBaileysVersion: mod.fetchLatestBaileysVersion || api.fetchLatestBaileysVersion,
+        DisconnectReason: mod.DisconnectReason || api.DisconnectReason,
       };
 
-      for (const name of Object.keys(baileys)) {
+      for (const name of Object.keys(baileys).filter((key) => key !== "DisconnectReason")) {
         if (typeof baileys[name] !== "function") {
           throw new Error("The installed Baileys package does not expose " + name);
         }
+      }
+      if (!baileys.DisconnectReason) {
+        throw new Error("The installed Baileys package does not expose DisconnectReason");
       }
 
       return baileys;
@@ -104,7 +108,8 @@ const gXRGZD = require("node-cache"),
   fl48rH = require("./handler/group"),
   cmdmF9 = require("./handler/edit"),
   {
-    handleAntilinkEdit: ytzAu_
+    handleAntilinkEdit: ytzAu_,
+    toBoolean: UDGjDpH
   } = require("./func"),
   cPm2Dv = require("./handler/sock"),
   {
@@ -421,10 +426,10 @@ const tExf4eu = async () => {
           } = xTKyIW5;
         if (suWA8P === "close") {
           const i5Jkp4U = Number(osyJJim?.error?.output?.statusCode) || "N/A";
-          if (OKF16d || zM8oQK && i5Jkp4U !== htM6V4.loggedOut) {
+          if (OKF16d || zM8oQK && i5Jkp4U !== baileys.DisconnectReason.loggedOut) {
             return;
           }
-          if (YsCKwt_.has(sbzi0WS.ws) && i5Jkp4U !== htM6V4.loggedOut) {
+          if (YsCKwt_.has(sbzi0WS.ws) && i5Jkp4U !== baileys.DisconnectReason.loggedOut) {
             return;
           }
           zTs39JU(), lP5pMni = null;
@@ -436,8 +441,8 @@ const tExf4eu = async () => {
           const pys2VSU = "\n[" + Ylvkzc + "] CONNECTION CLOSED\nReason: " + edMprS + "\nStatus Code: " + i5Jkp4U + "\nStack Trace:\n" + ynPBRM + "\n\nRaw Disconnect Data:\n" + Algi89q + "\n\n==============================\n",
             E_YnkDF = fVA1bQM.join(__dirname, "disconnect.log");
           VsgBCqS.appendFileSync(E_YnkDF, pys2VSU);
-          if (i5Jkp4U === htM6V4.loggedOut) {
-            OKF16d = true, clearTimeout(N78uQu), N78uQu = null, await pSAEmC(), await new Promise((qMDpo0, sVlagno) => {
+          if (i5Jkp4U === baileys.DisconnectReason.loggedOut) {
+            OKF16d = true, clearTimeout(N78uQu), N78uQu = null, await new Promise((qMDpo0, sVlagno) => {
               xqqBFcb.stop("kord-v2", (dxvWvjX, Aaad76) => {
                 if (dxvWvjX) {
                   return sVlagno(dxvWvjX);
@@ -447,7 +452,7 @@ const tExf4eu = async () => {
             });
             return;
           }
-          if (Number(i5Jkp4U) === htM6V4.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
+          if (Number(i5Jkp4U) === baileys.DisconnectReason.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
             zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts kord-v2"), N78uQu = setTimeout(() => {
               return process.exit(1);
             }, 3000);
@@ -456,7 +461,7 @@ const tExf4eu = async () => {
           await tExf4eu();
         } else {
           if (suWA8P === "open") {
-            z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, await aGPDwB(), console.log(ddYCzWF.cyan("Installing Commands/Assets")), await x30xdd(), fVA1bQM.join(__dirname, "..", "cmds"), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await IcSTrJb(iu4JTpy), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]), await iZ3xfM8.init(iu4JTpy, pjzgMo);
+            z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, console.log(ddYCzWF.cyan("Installing Commands")), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]), await iZ3xfM8.init(iu4JTpy, pjzgMo);
             if (buEfyi && UDGjDpH(YdKzQd().STARTUP_MSG)) {
               await RMa3peh(iu4JTpy), buEfyi = false;
             }
@@ -541,17 +546,17 @@ process.on("SIGINT", async () => {
       console.log(ddYCzWF.yellow("Logout error on SIGINT"));
     }
   }
-  await P_3dc74(2000), await pSAEmC(), iZ3xfM8.disconnect(), process.exit(1);
+  await P_3dc74(2000), iZ3xfM8.disconnect(), process.exit(1);
 }), process.on("uncaughtException", async sbzi0WS => {
   console.error("Uncaught Exception:", sbzi0WS), fFYUBY(sbzi0WS, "UNCAUGHT_EXCEPTION"), zTs39JU(), uWU_Tw++;
   if (uWU_Tw >= 3) {
-    console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await pSAEmC(), await P_3dc74(2000), process.exit(1);
+    console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
   }
   console.log(ddYCzWF.yellow("Uncaught exception (" + uWU_Tw + "/3). Restarting socket...")), await P_3dc74(2000), iZ3xfM8.disconnect(), await tExf4eu();
 }), process.on("unhandledRejection", async (sbzi0WS, qMDpo0) => {
   console.error("Unhandled Rejection at:", qMDpo0, "reason:", sbzi0WS), fFYUBY(sbzi0WS, "UNHANDLED_REJECTION"), zTs39JU(), UR5dgP++;
   if (UR5dgP >= 3) {
-    console.error(ddYCzWF.redBright("Unhandled rejection occurred 3 times consecutively. Exiting...")), await pSAEmC(), await P_3dc74(2000), process.exit(1);
+    console.error(ddYCzWF.redBright("Unhandled rejection occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
   }
   console.log(ddYCzWF.yellow("Unhandled rejection (" + UR5dgP + "/3). Restarting socket...")), await P_3dc74(2000), iZ3xfM8.disconnect(), await tExf4eu();
 });
