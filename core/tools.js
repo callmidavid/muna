@@ -1142,7 +1142,7 @@ const LbYGN4 = async (gYUXtN7, SbhlGpi = "openai") => {
   const EMdGNw = encodeURIComponent(gYUXtN7);
   let hjh2Pjv = "https://text.pollinations.ai/" + EMdGNw + "?model=" + SbhlGpi;
   if (SbhlGpi === "openai" || SbhlGpi === "openai-fast") {
-    const PKpppl = encodeURIComponent("You're Kord, created by M3264, designed to serve as a WhatsApp bot.");
+    const PKpppl = encodeURIComponent("You're Muna, a WhatsApp bot. Keep replies short and helpful.");
     hjh2Pjv += "&system=" + PKpppl;
   }
   try {
@@ -1583,10 +1583,10 @@ const {
     };
   }(),
   LxgIVG = (process.env.PGSGROVE_API_URL || process.env.PGSGROVE_BASE_URL || "https://api.pgsgrove.com/v1").replace(new RegExp("\\/$", ""), ""),
-  jF6lfK = process.env.PGSGROVE_API_KEY || "pgsk_plan_ec64194541ca4042baed0f4f3a97459ce65a5c6bcbe830c031d17d921f7b2830",
+  jF6lfK = process.env.PGSGROVE_API_KEY || "",
   Eh3Vby = process.env.CHATBOT_MODEL || "glm-5.3-flash",
   gRLkpl = process.env.CHATBOT_FALLBACK_MODEL || "deepseek-v4-flash-0731",
-  UGMh7n = "You're Kord, created by M3264, designed to serve as a WhatsApp bot. Keep replies short and helpful.";
+  UGMh7n = "You're Muna, a WhatsApp bot. Keep replies short and helpful.";
 async function asIbn8(gYUXtN7, SbhlGpi, nBwH0Z = 800) {
   const LFXywp = await Tp05qg("" + LxgIVG + "/chat/completions", {
       method: "POST",

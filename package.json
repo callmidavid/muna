@@ -5,13 +5,13 @@
   "main": "index.js",
   "scripts": {
     "test": "node index.js",
-    "start": "FORCE_COLOR=1 npx pm2 start . --attach --name kord-v2 -- --color",
+    "start": "FORCE_COLOR=1 npx pm2 start . --attach --name muna -- --color",
     "build": "echo 'Not needed'",
-    "stop": "npx pm2 stop kord-ai"
+    "stop": "npx pm2 stop muna"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/M3264/Kord-Ai.git"
+    "url": "git+https://github.com/callmidavid/muna.git"
   },
   "keywords": [
     "whatsapp-bot"
@@ -19,9 +19,9 @@
   "author": "M3264",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/M3264/Kord-Ai/issues"
+    "url": "https://github.com/callmidavid/muna/issues"
   },
-  "homepage": "https://github.com/M3264/Kord-Ai#readme",
+  "homepage": "https://github.com/callmidavid/muna#readme",
   "dependencies": {
     "baileys": "^7.0.0-rc14",
     "axios": "^0.27.2",

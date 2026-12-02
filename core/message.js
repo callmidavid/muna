@@ -714,11 +714,11 @@ async function oiIma4(b7fQVS1, A6nLIJ, UOR3Lki) {
           const JF6PQX = {
             externalAdReply: {
               title: He6fS6.title || uAC1e_().BOT_NAME,
-              body: He6fS6.body || "Kord-V2, Multi functional Wa Bot",
+              body: He6fS6.body || "Muna, Multi functional WhatsApp bot",
               mediaType: He6fS6.mediaType || 1,
               thumbnailUrl: typeof He6fS6.thumbnail === "string" ? He6fS6.thumbnail : undefined,
-              mediaUrl: He6fS6.mediaUrl || "https://kordai.tech",
-              sourceUrl: He6fS6.sourceUrl || "https://kordai.tech",
+              mediaUrl: He6fS6.mediaUrl || "https://github.com/callmidavid/muna",
+              sourceUrl: He6fS6.sourceUrl || "https://github.com/callmidavid/muna",
               showAdAttribution: He6fS6.showAdAttribution || false,
               renderLargerThumbnail: He6fS6.renderLargerThumbnail || false
             }
@@ -980,11 +980,11 @@ async function oiIma4(b7fQVS1, A6nLIJ, UOR3Lki) {
           const y8kKDOU = {
             externalAdReply: {
               title: He6fS6.title || uAC1e_().BOT_NAME,
-              body: He6fS6.body || "Kord-V2, Multi functional Wa Bot",
+              body: He6fS6.body || "Muna, Multi functional WhatsApp bot",
               mediaType: He6fS6.mediaType || 1,
               thumbnailUrl: typeof He6fS6.thumbnail === "string" ? He6fS6.thumbnail : undefined,
-              mediaUrl: He6fS6.mediaUrl || "https://kordai.tech",
-              sourceUrl: He6fS6.sourceUrl || "https://kordai.tech",
+              mediaUrl: He6fS6.mediaUrl || "https://github.com/callmidavid/muna",
+              sourceUrl: He6fS6.sourceUrl || "https://github.com/callmidavid/muna",
               showAdAttribution: He6fS6.showAdAttribution || false,
               renderLargerThumbnail: He6fS6.renderLargerThumbnail || false
             }

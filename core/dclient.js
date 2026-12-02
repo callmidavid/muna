@@ -260,7 +260,7 @@ async function BQqNgF(mrsOkL, YLR1raM) {
     }
     const p2Lm3IP = await ghDfhG.json();
     await MrnN26(), await new Promise(mrsOkL => {
-      return tHTH2U8.stop("kord-v2", mrsOkL);
+      return tHTH2U8.stop("muna", mrsOkL);
     });
     return {
       success: true,
@@ -315,7 +315,7 @@ async function C1hxXe0(mrsOkL, YLR1raM) {
     }
     const AWb2LS = await C1hxXe0.json();
     await MrnN26(), await new Promise(mrsOkL => {
-      return tHTH2U8.stop("kord-v2", mrsOkL);
+      return tHTH2U8.stop("muna", mrsOkL);
     });
     return {
       success: true,
@@ -365,7 +365,7 @@ async function IozVe0(mrsOkL) {
       throw new Error("Failed to delete variable: " + BQqNgF);
     }
     await MrnN26(), await new Promise(mrsOkL => {
-      return tHTH2U8.stop("kord-v2", mrsOkL);
+      return tHTH2U8.stop("muna", mrsOkL);
     });
     return {
       success: true,

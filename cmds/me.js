@@ -225,7 +225,7 @@ kord({
     await new Promise((resolve, reject) => {
       pm2.connect(err => {
         if (err) return reject(err)
-        pm2.restart('kord-v2', (err) => {
+        pm2.restart('muna', (err) => {
           pm2.disconnect()
           return err ? reject(err) : resolve()
         })
@@ -247,7 +247,7 @@ kord({
     await new Promise((resolve, reject) => {
       pm2.connect(err => {
         if (err) return reject(err)
-        pm2.stop('kord-v2', (err) => {
+        pm2.stop('muna', (err) => {
           pm2.disconnect()
           return err ? reject(err) : resolve()
         })
@@ -269,14 +269,14 @@ kord({
     const processes = await new Promise((resolve, reject) => {
       pm2.connect(err => {
         if (err) return reject(err);
-        pm2.describe('kord-v2', (err, list) => {
+        pm2.describe('muna', (err, list) => {
           pm2.disconnect();
           return err ? reject(err) : resolve(list);
         });
       });
     });
     if (!processes.length) {
-      return await m.send("No Kord processes found running.");
+      return await m.send("No Muna processes found running.");
     }
     const processInfoList = await Promise.all(processes.map(async proc => {
       const env = proc.pm2_env || {};
@@ -534,7 +534,7 @@ cmd: "repo|sc|script",
   try {
     const msg =
     `╔═════《 My Repository 》═════╗
-╠ Link: https://github.com/M3264/Kord-Ai
+╠ Link: https://github.com/callmidavid/muna
 ╠ Description: WhatsApp Bot built with Baileys
 ╚═════════════════════════════╝`
     

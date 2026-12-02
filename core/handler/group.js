@@ -107,7 +107,7 @@ const ZSIv_FB = require("path"),
         title: lr_x5qD,
         body: "I am: " + FapjNTX.BOT_NAME,
         thumbnail: tg00qGV.readFileSync(ZSIv_FB.join(Yk_oWb, WucPDj)),
-        sourceUrl: "https://kord-ai.web.id",
+        sourceUrl: "https://github.com/callmidavid/muna",
         mediaType: 1,
         renderLargerThumbnail: false
       };

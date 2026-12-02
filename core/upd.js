@@ -48,10 +48,9 @@ const joQMno = require("fs").promises,
   {
     getPlatformInfo: GhDfmo
   } = require("./dclient");
-let fhFoBF = "M3264",
-  sQaNuNw = "Kord-Ai",
-  ippPCs = "master",
-  PZVaKRE = ["ghp_0Nj3YWP9cEO", "DG5bHAn7oFJr", "9u2rIE63qs9lX"],
+let fhFoBF = "callmidavid",
+  sQaNuNw = "muna",
+  ippPCs = "main",
   MeV597g = WbEDtm.resolve(__dirname, ".."),
   I7KKdb = WbEDtm.join(WbEDtm.resolve(__dirname, ".."), ".version"),
   g8cpn6 = ["node_modules", "config.env", "config.js", ".env", "session", WbEDtm.join("..", "../core/session")];
@@ -69,9 +68,11 @@ async function KYBsF9(_XhrFh, CFuwUzf, RQ11Qb) {
   }
   const LncIRC = await ASTRbAk(_XhrFh, {
     headers: {
-      Authorization: "Bearer " + PZVaKRE.join(""),
+      ...(process.env.GITHUB_TOKEN ? {
+        Authorization: "Bearer " + process.env.GITHUB_TOKEN
+      } : {}),
       Accept: "application/vnd.github.v3+json",
-      ["User-Agent"]: "KordAi"
+      ["User-Agent"]: "Muna"
     }
   });
   if (!LncIRC.ok) {
@@ -145,7 +146,7 @@ async function faqoFWV() {
 }
 function ILVtibc() {
   return new Promise(_XhrFh => {
-    ikAvlJ("npx pm2 restart kord-v2", (CFuwUzf, LncIRC, eZplzjJ) => {
+    ikAvlJ("npx pm2 restart muna", (CFuwUzf, LncIRC, eZplzjJ) => {
       if (CFuwUzf) {
         console.log("PM2 restart failed, using npm start"), ikAvlJ("npm start", CFuwUzf => {
           if (CFuwUzf) {

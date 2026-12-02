@@ -205,7 +205,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
   }
   sVlagno = YdKzQd().SESSION_ID;
   if (!sVlagno && !aj_QWmA()) {
-    console.log("NO SESSION ID/CREDS.JSON FOUND, GET ONE: https://kordai.tech/session (alt: https://kordai.tech/session)"), pjzgMo("npx pm2 stop kord-v2", sbzi0WS => {
+    console.log("NO SESSION ID/CREDS.JSON FOUND, GET ONE: https://muna-pair.onrender.com"), pjzgMo("npx pm2 stop muna", sbzi0WS => {
       if (sbzi0WS) {
         process.exit(1);
       }
@@ -251,7 +251,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       fFYUBY(e, "CREDS_FETCH_ERROR");
       if (e.code === "EAI_AGAIN") {
         console.log("DNS error, restarting..."), await new Promise((sbzi0WS, qMDpo0) => {
-          xqqBFcb.restart("kord-v2", (sVlagno, E5KfACE) => {
+          xqqBFcb.restart("muna", (sVlagno, E5KfACE) => {
             if (sVlagno) {
               return qMDpo0(sVlagno);
             }
@@ -357,7 +357,7 @@ const tExf4eu = async () => {
     if (zM8oQK || OKF16d) {
       return;
     }
-    console.log(ddYCzWF.blue("Starting Kord.."));
+    console.log(ddYCzWF.blue("Starting Muna.."));
     await EW2c2A(), await YS4DNt8(), await Jm6VYdV();
     const baileys = await getBaileysApi(),
       pjzgMo = global.store,
@@ -387,7 +387,7 @@ const tExf4eu = async () => {
       generateHighQualityLinkPreview: true,
       msgRetryCounterCache: b3MB_e,
       syncFullHistory: false,
-      browser: ["Kord", "Chrome", "1.0.0"],
+      browser: ["Muna", "Chrome", "1.0.0"],
       shouldSyncHistoryMessage: () => {
         return false;
       },
@@ -432,7 +432,7 @@ const tExf4eu = async () => {
           VsgBCqS.appendFileSync(E_YnkDF, pys2VSU);
           if (i5Jkp4U === baileys.DisconnectReason.loggedOut) {
             OKF16d = true, clearTimeout(N78uQu), N78uQu = null, await new Promise((qMDpo0, sVlagno) => {
-              xqqBFcb.stop("kord-v2", (dxvWvjX, Aaad76) => {
+              xqqBFcb.stop("muna", (dxvWvjX, Aaad76) => {
                 if (dxvWvjX) {
                   return sVlagno(dxvWvjX);
                 }
@@ -442,7 +442,7 @@ const tExf4eu = async () => {
             return;
           }
           if (Number(i5Jkp4U) === baileys.DisconnectReason.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
-            zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts kord-v2"), N78uQu = setTimeout(() => {
+            zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts Muna"), N78uQu = setTimeout(() => {
               return process.exit(1);
             }, 3000);
             return;

@@ -58,6 +58,9 @@ const cWES8y2 = require("chalk"),
   {
     smsg: BSJ_eZA
   } = require("../message"),
+  {
+    Baileys: getBaileysApi
+  } = require("../func"),
   Kia96E = require("./poll"),
   KbAfnce = require("./cmd");
 global.stats = {
@@ -140,7 +143,7 @@ const FoGLQxV = Znmfkn => {
       let LbpPqb;
       const {
           normalizeMessageContent: gYV2ELD
-        } = await vHI_RWD(),
+        } = await getBaileysApi(),
         kUW3qU = gYV2ELD(oQ7Aza.message),
         ZEr7lWO = Boolean(kUW3qU?.pollUpdateMessage);
       if (ZEr7lWO) {

@@ -20,11 +20,11 @@ kord({
   type: "config",
 }, async (m, text)=> {
   try {
-  if (!text)  return await m.send(`*provide the var name and value*\n_example: ${prefix}setvar SESSION_ID=kord-ai_321`)
+  if (!text)  return await m.send(`*provide the var name and value*\n_example: ${prefix}setvar SESSION_ID=kord_ai-your-session-id`)
   var [key, ...args] = text.split("=")
   key = key.toUpperCase()
   var value = args.join("=").trim()
-  if (!key || !value) return await m.send(`*provide the var name and value*\n_example: ${prefix}setvar SESSION_ID kord-ai_321`) 
+  if (!key || !value) return await m.send(`*provide the var name and value*\n_example: ${prefix}setvar SESSION_ID kord_ai-your-session-id`)
   const platformInfo = getPlatformInfo()
   if (platformInfo.platform === "render") {
     try {
