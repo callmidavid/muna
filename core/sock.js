@@ -44,12 +44,36 @@ function osyJJim(wNry6ty, sbzi0WS, qMDpo0) {
       return sbzi0WS * qMDpo0;
   }
 }
-async function getBaileysVersion() {
-  const baileys = await import("baileys");
-  if (typeof baileys.fetchLatestBaileysVersion !== "function") {
-    throw new Error("The installed Baileys package does not expose fetchLatestBaileysVersion");
+let baileysApiPromise;
+async function getBaileysApi() {
+  if (!baileysApiPromise) {
+    baileysApiPromise = (async () => {
+      const mod = await import("baileys");
+      const api = mod.default && typeof mod.default === "object" ? mod.default : mod;
+      const baileys = {
+        makeWASocket: mod.makeWASocket ||
+          (typeof mod.default === "function" ? mod.default : null) ||
+          api.makeWASocket,
+        useMultiFileAuthState: mod.useMultiFileAuthState || api.useMultiFileAuthState,
+        makeCacheableSignalKeyStore: mod.makeCacheableSignalKeyStore || api.makeCacheableSignalKeyStore,
+        fetchLatestBaileysVersion: mod.fetchLatestBaileysVersion || api.fetchLatestBaileysVersion,
+      };
+
+      for (const name of Object.keys(baileys)) {
+        if (typeof baileys[name] !== "function") {
+          throw new Error("The installed Baileys package does not expose " + name);
+        }
+      }
+
+      return baileys;
+    })();
   }
-  const result = await baileys.fetchLatestBaileysVersion();
+  return baileysApiPromise;
+}
+
+async function getBaileysVersion() {
+  const { fetchLatestBaileysVersion } = await getBaileysApi();
+  const result = await fetchLatestBaileysVersion();
   if (!result || !Array.isArray(result.version) || result.version.length !== 3 ||
       !result.version.every(Number.isInteger)) {
     throw new Error("Baileys did not return a valid WhatsApp Web version");
@@ -341,14 +365,15 @@ const tExf4eu = async () => {
     }
     console.log(ddYCzWF.blue("Starting Kord.."));
     await EW2c2A(), await YS4DNt8(), await Jm6VYdV();
-    const pjzgMo = global.store,
+    const baileys = await getBaileysApi(),
+      pjzgMo = global.store,
       Ylvkzc = fnRbOv({
         level: "silent"
       }),
       {
         state: edMprS,
         saveCreds: l0CfgT
-      } = await Aaad76(pys2VSU),
+      } = await baileys.useMultiFileAuthState(pys2VSU),
       {
         version: ynPBRM,
         isLatest: Algi89q
@@ -356,13 +381,13 @@ const tExf4eu = async () => {
     if (zM8oQK || OKF16d) {
       return;
     }
-    sbzi0WS = dxvWvjX({
+    sbzi0WS = baileys.makeWASocket({
       logger: fnRbOv({
         level: "silent"
       }),
       auth: {
         creds: edMprS.creds,
-        keys: i5Jkp4U(edMprS.keys, Ylvkzc)
+        keys: baileys.makeCacheableSignalKeyStore(edMprS.keys, Ylvkzc)
       },
       version: ynPBRM,
       generateHighQualityLinkPreview: true,
