@@ -59,8 +59,7 @@ const cWES8y2 = require("chalk"),
     smsg: BSJ_eZA
   } = require("../message"),
   Kia96E = require("./poll"),
-  KbAfnce = require("./cmd"),
-  ngzYzU = require("../kws");
+  KbAfnce = require("./cmd");
 global.stats = {
   msgc: 0,
   cmdc: new Map(),
@@ -152,7 +151,7 @@ const FoGLQxV = Znmfkn => {
       } else {
         LbpPqb = await BSJ_eZA(Inz7CCK, oQ7Aza, f3lESgw);
       }
-      ngzYzU.updateMessage(LbpPqb), global.stats.msgc++;
+      global.stats.msgc++;
       const FIPeUe = FWHmSC().ALWAYS_ONLINE,
         XuGaZ_ = HGZ_zY(FIPeUe) ? "available" : FWHmSC().BOT_PRESENCE || "unavailable";
       if (LbpPqb.chat !== "120363420506313518@g.us") {

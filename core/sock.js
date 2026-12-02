@@ -270,13 +270,8 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
     console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), process.exit(1);
   }
 }
-function bGGe0r(sbzi0WS, qMDpo0) {
-  if (!qMDpo0) {
-    qMDpo0 = void 0;
-  }
-  if (!sbzi0WS) {
-    sbzi0WS = void 0;
-  }
+async function bGGe0r() {
+  const uptime = await require("./tools").secondsToHms(process.uptime());
   const sVlagno = require("../package.json").version,
     E5KfACE = YdKzQd().ANTIDELETE;
   let dxvWvjX = "✗";
@@ -293,12 +288,7 @@ function bGGe0r(sbzi0WS, qMDpo0) {
       }
     }
   }
-  edMprS(process.uptime()), global.stats || {
-    msgc: 0,
-    cmdc: new Map(),
-    cmdl: []
-  };
-  return "ᆫ *CONNECTED* ᄀ\n々  *VERSION:* " + sVlagno + "\n々  *PREFIX:* " + YdKzQd().PREFIX + "\n々  *COMMANDS:* " + l0CfgT.length.toString() + "\n々  *MODE:* " + uhDFLmR + "\n々  *TIMEZONE:* " + YdKzQd().TIMEZONE + "\n々  *STATUS VIEW*: " + (UDGjDpH(YdKzQd().STATUS_VIEW) ? "✓" : "✗") + "\n々  *LIKE STATUS*: " + (UDGjDpH(YdKzQd().LIKE_STATUS) ? "✓" : "✗") + "\n々  *SAVE STATUS*: " + (UDGjDpH(YdKzQd().SAVE_STATUS) ? "✓" : "✗") + "\n々  *ANTIDELETE*: " + dxvWvjX + "\n々  *ANTIEDIT*: " + (UDGjDpH(YdKzQd().ANTI_EDIT) ? "✓" : "✗") + "\n\n *Support:* https://chat.whatsapp.com/BiUWsseAyN6B5JnK4lE7XX \n \n *Channel:* https://whatsapp.com/channel/0029VaghjWRHVvTh35lfZ817";
+  return "ᆫ *CONNECTED* ᄀ\n々  *VERSION:* " + sVlagno + "\n々  *UPTIME:* " + uptime + "\n々  *PREFIX:* " + YdKzQd().PREFIX + "\n々  *COMMANDS:* " + l0CfgT.length.toString() + "\n々  *MODE:* " + uhDFLmR + "\n々  *TIMEZONE:* " + YdKzQd().TIMEZONE + "\n々  *STATUS VIEW*: " + (UDGjDpH(YdKzQd().STATUS_VIEW) ? "✓" : "✗") + "\n々  *LIKE STATUS*: " + (UDGjDpH(YdKzQd().LIKE_STATUS) ? "✓" : "✗") + "\n々  *SAVE STATUS*: " + (UDGjDpH(YdKzQd().SAVE_STATUS) ? "✓" : "✗") + "\n々  *ANTIDELETE*: " + dxvWvjX + "\n々  *ANTIEDIT*: " + (UDGjDpH(YdKzQd().ANTI_EDIT) ? "✓" : "✗") + "\n\n *Support:* https://chat.whatsapp.com/BiUWsseAyN6B5JnK4lE7XX \n \n *Channel:* https://whatsapp.com/channel/0029VaghjWRHVvTh35lfZ817";
 }
 async function RMa3peh(sbzi0WS) {
   const qMDpo0 = Date.now(),
@@ -307,7 +297,7 @@ async function RMa3peh(sbzi0WS) {
     return;
   }
   await qfLphA9(qMDpo0);
-  const E5KfACE = bGGe0r();
+  const E5KfACE = await bGGe0r();
   try {
     const aTii1Y = await sbzi0WS.sendMessage(BnOTG6R, {
       text: E5KfACE
