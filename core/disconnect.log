@@ -212,3 +212,348 @@ Raw Disconnect Data:
 }
 
 ==============================
+
+[2026-12-12T17:24:38.524Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:24:38.524Z"
+}
+
+==============================
+
+[2026-12-12T17:24:51.852Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:24:51.852Z"
+}
+
+==============================
+
+[2026-12-12T17:24:58.439Z] CONNECTION CLOSED
+Reason: WebSocket Error ()
+Status Code: 408
+Stack Trace:
+Error: WebSocket Error ()
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:967:17)
+    at WebSocketClient.emit (node:events:519:28)
+    at WebSocket.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/Client/websocket.js:35:54)
+    at WebSocket.emit (node:events:519:28)
+    at emitErrorAndClose (/home/king-dav/Documents/muna/node_modules/ws/lib/websocket.js:1104:13)
+    at ClientRequest.<anonymous> (/home/king-dav/Documents/muna/node_modules/ws/lib/websocket.js:940:5)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at TLSSocket.socketErrorListener (node:_http_client:575:5)
+    at TLSSocket.emit (node:events:519:28)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "code": "ETIMEDOUT"
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 408,
+      "payload": {
+        "statusCode": 408,
+        "error": "Request Time-out",
+        "message": "WebSocket Error ()"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:24:58.438Z"
+}
+
+==============================
+
+[2026-12-12T17:30:56.877Z] MSG_ERROR
+Message: Connection Closed
+Stack Trace:
+Error: Connection Closed
+    at sendRawMessage (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:60:19)
+    at sendNode (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:79:16)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:132:13
+    at new Promise (<anonymous>)
+    at promiseTimeout (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/generics.js:114:16)
+    at query (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:130:30)
+    at Object.executeUSyncQuery (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:219:30)
+    at getUSyncDevices (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/messages-send.js:197:35)
+    at async file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/messages-send.js:628:48
+    at async file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/auth-utils.js:250:40
+
+Raw Error Data:
+{
+  "data": null,
+  "isBoom": true,
+  "isServer": false,
+  "output": {
+    "statusCode": 428,
+    "payload": {
+      "statusCode": 428,
+      "error": "Precondition Required",
+      "message": "Connection Closed"
+    },
+    "headers": {}
+  }
+}
+
+==============================
+
+[2026-12-12T17:30:56.884Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:30:56.884Z"
+}
+
+==============================
+
+[2026-12-12T17:31:10.231Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:31:10.230Z"
+}
+
+==============================
+
+[2026-12-12T17:31:23.225Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:31:23.225Z"
+}
+
+==============================
+
+[2026-12-12T17:31:36.853Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:31:36.853Z"
+}
+
+==============================
+
+[2026-12-12T17:31:50.580Z] CONNECTION CLOSED
+Reason: Stream Errored (conflict)
+Status Code: 440
+Stack Trace:
+Error: Stream Errored (conflict)
+    at WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:795:18)
+    at WebSocketClient.emit (node:events:519:28)
+    at file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:465:35
+    at processData (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:126:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.decodeFrame (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:197:13)
+    at async WebSocketClient.onMessageReceived (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:442:9)
+
+Raw Disconnect Data:
+{
+  "error": {
+    "data": {
+      "tag": "conflict",
+      "attrs": {
+        "type": "replaced"
+      }
+    },
+    "isBoom": true,
+    "isServer": false,
+    "output": {
+      "statusCode": 440,
+      "payload": {
+        "statusCode": 440,
+        "error": "Unknown",
+        "message": "Stream Errored (conflict)"
+      },
+      "headers": {}
+    }
+  },
+  "date": "2026-12-12T17:31:50.580Z"
+}
+
+==============================
