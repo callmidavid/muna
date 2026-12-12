@@ -340,12 +340,15 @@ try {
 })
 
 const VIEW_ONCE_WRAPPERS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension']
+const MEDIA_TYPES = ['image', 'video', 'audio']
 
-// Reads a quoted view-once message and returns { type, media, caption }, or
-// null when the quote is not view-once. WhatsApp clients disagree on the
-// shape: some send a wrapper (viewOnceMessageV2 -> message), others send the
-// bare media with viewOnce: true, so both are accepted.
-function viewOnceMedia(q) {
+// Reads a quoted message and returns { type, media, caption } when it carries
+// media, or null. WhatsApp shapes differ by client: sometimes the quote is a
+// wrapper (viewOnceMessageV2 -> message -> imageMessage), sometimes it is the
+// bare media proto (imageMessage with its own viewOnce flag), so both are
+// accepted. Pass requireFlag = false when the user explicitly asked for the
+// media, since WhatsApp often drops the viewOnce flag from quoted messages.
+function viewOnceMedia(q, requireFlag = true) {
   if (!q) return null
 
   let node = q.message || q
@@ -365,11 +368,30 @@ function viewOnceMedia(q) {
     Boolean(q.viewOnceMessageV2Extension) ||
     VIEW_ONCE_WRAPPERS.includes(q.mtype)
 
-  const media = node.imageMessage || node.videoMessage || node.audioMessage || null
-  if (!media) return null
-  if (!looksViewOnce && media.viewOnce !== true) return null
+  let type = null
+  let media = null
 
-  const type = node.imageMessage ? 'image' : node.videoMessage ? 'video' : 'audio'
+  if (node.imageMessage) {
+    type = 'image'
+    media = node.imageMessage
+  } else if (node.videoMessage) {
+    type = 'video'
+    media = node.videoMessage
+  } else if (node.audioMessage) {
+    type = 'audio'
+    media = node.audioMessage
+  } else if (MEDIA_TYPES.includes(String(q.mtype || '').replace('Message', ''))) {
+    // Already unwrapped by the core: quoted *is* the media proto.
+    type = String(q.mtype).replace('Message', '').toLowerCase()
+    media = node
+  } else if (typeof node.mimetype === 'string' && MEDIA_TYPES.includes(node.mimetype.split('/')[0])) {
+    type = node.mimetype.split('/')[0]
+    media = node
+  }
+
+  if (!media || !type) return null
+  if (requireFlag && !looksViewOnce && media.viewOnce !== true) return null
+
   return { type, media, caption: media.caption || '' }
 }
 
@@ -393,8 +415,13 @@ kord({
 }, async (m, text) => {
   let file
   try {
-    const found = viewOnceMedia(m.quoted)
-    console.log("[vv] quoted=" + (m.quoted?.mtype || "none") + " detected=" + (found ? found.type : "none"))
+    // The user asked for this media explicitly, so do not insist on the
+    // viewOnce flag: WhatsApp strips it from many quoted messages.
+    const found = viewOnceMedia(m.quoted, false)
+    console.log("[vv] quoted=" + (m.quoted?.mtype || "none") +
+      " viewOnce=" + (m.quoted?.viewOnce === true) +
+      " keys=" + (m.quoted ? Object.keys(m.quoted).slice(0, 12).join("|") : "") +
+      " detected=" + (found ? found.type : "none"))
     if (!found) return await m.send("_*𝌫 Reply To A Viewonce Message*_")
 
     // mtype makes the downloader pick the right media kind even when the
