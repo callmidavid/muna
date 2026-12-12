@@ -80,14 +80,6 @@ function osyJJim(wNry6ty, sbzi0WS, qMDpo0) {
       return sbzi0WS * qMDpo0;
   }
 }
-<<<<<<< HEAD
-function c8uAGgP() {}
-function htM6V4() {}
-const {
-    Boom: EjHklXn
-  } = require("@hapi/boom"),
-  gXRGZD = require("node-cache"),
-=======
 let baileysApiPromise;
 async function getBaileysApi() {
   if (!baileysApiPromise) {
@@ -129,7 +121,6 @@ async function getBaileysVersion() {
   return result;
 }
 const gXRGZD = require("node-cache"),
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
   fnRbOv = require("pino"),
   i5Jkp4U = require("axios"),
   fVA1bQM = require("path"),
@@ -163,8 +154,7 @@ const gXRGZD = require("node-cache"),
   fl48rH = require("./handler/group"),
   cmdmF9 = require("./handler/edit"),
   {
-    handleAntilinkEdit: ytzAu_,
-    toBoolean: UDGjDpH
+    handleAntilinkEdit: ytzAu_
   } = require("./func"),
   cPm2Dv = require("./handler/sock"),
   {
@@ -410,42 +400,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
   }
   sVlagno = YdKzQd().SESSION_ID;
   if (!sVlagno && !aj_QWmA()) {
-<<<<<<< HEAD
-    function E5KfACE(sbzi0WS) {
-      var qMDpo0 = "LU%gX=3+AwF@[cN>_t5$KaHJEvYTB9Q:D7PVl4](,uxs.oM^\"I|?e<`);biy18nfCSm~WjpZ2Ghr!OR*q6d#z/0&}k{",
-        sVlagno,
-        E5KfACE,
-        dxvWvjX,
-        Aaad76,
-        aTii1Y,
-        xTKyIW5,
-        E_YnkDF;
-      sVlagno = "" + (sbzi0WS || ""), E5KfACE = sVlagno.length, dxvWvjX = [], Aaad76 = 0, aTii1Y = 0, xTKyIW5 = -1;
-      for (E_YnkDF = 0; E_YnkDF < E5KfACE; E_YnkDF++) {
-        var suWA8P = qMDpo0.indexOf(sVlagno[E_YnkDF]);
-        if (suWA8P === -1) continue;
-        if (xTKyIW5 < 0) {
-          xTKyIW5 = suWA8P;
-        } else {
-          xTKyIW5 += suWA8P * 91, Aaad76 |= xTKyIW5 << aTii1Y, aTii1Y += (xTKyIW5 & 8191) > 88 ? 13 : 14;
-          do {
-            dxvWvjX.push(Aaad76 & 255), Aaad76 >>= 8, aTii1Y -= 8;
-          } while (aTii1Y > 7);
-          xTKyIW5 = -1;
-        }
-      }
-      if (xTKyIW5 > -1) {
-        dxvWvjX.push((Aaad76 | xTKyIW5 << aTii1Y) & 255);
-      }
-      return MCPECn(dxvWvjX);
-    }
-    function dxvWvjX(sbzi0WS, qMDpo0) {
-      return E5KfACE(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
-    }
-    console.log("NO SESSION ID/CREDS.JSON FOUND, GET ONE: https://kordai.tech/session (alt: https://kordai.tech/session)"), pjzgMo("npx pm2 stop kord-v2", sbzi0WS => {
-=======
     console.log("NO SESSION ID/CREDS.JSON FOUND, GET ONE: https://muna-pair.onrender.com"), pjzgMo("npx pm2 stop muna", sbzi0WS => {
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
       if (sbzi0WS) {
         function qMDpo0(sbzi0WS) {
           var qMDpo0 = "fULNT=YF*D3s:a{]l6.?hv1gEWGK,;QRcV&2AB#$r~^o@u+|4nkzi[(`%!jI>wZq_5/x\"pbM890dSH7Pytm}O)JeX<C",
@@ -627,42 +582,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
           break;
         }
       } catch (e) {
-<<<<<<< HEAD
-        function x30xdd(sbzi0WS) {
-          var qMDpo0 = "2x3d=k%g^\"_6HFBzO@p$X1m?/N(7o:lRt>Lb;nK#QD|9u!je`v&E~+aZ.W0){fyUcCV8G]w5q*r<sJTi4SPMY,[hA}I",
-            sVlagno,
-            E5KfACE,
-            dxvWvjX,
-            Aaad76,
-            aTii1Y,
-            xTKyIW5,
-            E_YnkDF;
-          sVlagno = "" + (sbzi0WS || ""), E5KfACE = sVlagno.length, dxvWvjX = [], Aaad76 = 0, aTii1Y = 0, xTKyIW5 = -1;
-          for (E_YnkDF = 0; E_YnkDF < E5KfACE; E_YnkDF++) {
-            var suWA8P = qMDpo0.indexOf(sVlagno[E_YnkDF]);
-            if (suWA8P === -1) continue;
-            if (xTKyIW5 < 0) {
-              xTKyIW5 = suWA8P;
-            } else {
-              xTKyIW5 += suWA8P * 91, Aaad76 |= xTKyIW5 << aTii1Y, aTii1Y += (xTKyIW5 & 8191) > 88 ? 13 : 14;
-              do {
-                dxvWvjX.push(Aaad76 & 255), Aaad76 >>= 8, aTii1Y -= 8;
-              } while (aTii1Y > 7);
-              xTKyIW5 = -1;
-            }
-          }
-          if (xTKyIW5 > -1) {
-            dxvWvjX.push((Aaad76 | xTKyIW5 << aTii1Y) & 255);
-          }
-          return MCPECn(dxvWvjX);
-        }
-        function IcSTrJb(sbzi0WS, qMDpo0) {
-          return x30xdd(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
-        }
-        console.log(ddYCzWF.yellow("session fetch via " + fnRbOv + " failed, trying next..."));
-=======
         console.log(ddYCzWF.yellow("Session download from " + fnRbOv + " failed" + (e.response ? " (" + e.response.status + "): " + (e.response.data?.message || "Request rejected") : ": " + e.message)));
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
       }
       if (gXRGZD && gXRGZD.data.status === "success" && gXRGZD.data.data?.files) {
         function O39pAW6(sbzi0WS) {
@@ -733,42 +653,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
         }
         await PCVMTS(sVlagno), console.log(ddYCzWF.green("✓ Credentials fetched and cached successfully")), rBQjbm = 0;
       } else {
-<<<<<<< HEAD
-        function ynPBRM(sbzi0WS) {
-          var qMDpo0 = "9T!`}78K#sB^$;qDJcWpve<SCPGi|k_Mf~obua%=wh6rIQ5:*1{O.Yg4Aj,xLl/)yE2ZUt>[\"?nN]+@3XV(HFR0dmz&",
-            sVlagno,
-            E5KfACE,
-            dxvWvjX,
-            Aaad76,
-            aTii1Y,
-            xTKyIW5,
-            E_YnkDF;
-          sVlagno = "" + (sbzi0WS || ""), E5KfACE = sVlagno.length, dxvWvjX = [], Aaad76 = 0, aTii1Y = 0, xTKyIW5 = -1;
-          for (E_YnkDF = 0; E_YnkDF < E5KfACE; E_YnkDF++) {
-            var suWA8P = qMDpo0.indexOf(sVlagno[E_YnkDF]);
-            if (suWA8P === -1) continue;
-            if (xTKyIW5 < 0) {
-              xTKyIW5 = suWA8P;
-            } else {
-              xTKyIW5 += suWA8P * 91, Aaad76 |= xTKyIW5 << aTii1Y, aTii1Y += (xTKyIW5 & 8191) > 88 ? 13 : 14;
-              do {
-                dxvWvjX.push(Aaad76 & 255), Aaad76 >>= 8, aTii1Y -= 8;
-              } while (aTii1Y > 7);
-              xTKyIW5 = -1;
-            }
-          }
-          if (xTKyIW5 > -1) {
-            dxvWvjX.push((Aaad76 | xTKyIW5 << aTii1Y) & 255);
-          }
-          return MCPECn(dxvWvjX);
-        }
-        function fl48rH(sbzi0WS, qMDpo0) {
-          return ynPBRM(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
-        }
-        console.log("INVALID SESSION ID, visit https://kordai.tech (alt: https://kordai.tech)"), rBQjbm++;
-=======
         console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), rBQjbm++;
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
         if (rBQjbm >= 3) {
           function cmdmF9(sbzi0WS) {
             var qMDpo0 = "e][1d30!D|T+2zyY~R49.8%iU$mxH\"hr5aMnZFEQt#wOIN/}S&W@=f>:Ggk?vV,<pqLPo7_*)cB(C^lbJujsKA`X6;{",
@@ -934,84 +819,11 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       console.log(ddYCzWF.yellow("Creds fetch error (" + rBQjbm + "/3). Restarting socket...")), await tExf4eu();
     }
   } else {
-<<<<<<< HEAD
-    function pSAEmC(sbzi0WS) {
-      var qMDpo0 = "%`5>VCFPe;|,p.u2#:DA$=oj0BQEv<8T*Y^{[sI]1Hawgy7X!kUnr3b\"qztc?J/9_WS@~imRhf&MGdKZ+6lO(x4LN)}",
-        sVlagno,
-        E5KfACE,
-        dxvWvjX,
-        Aaad76,
-        aTii1Y,
-        xTKyIW5,
-        E_YnkDF;
-      sVlagno = "" + (sbzi0WS || ""), E5KfACE = sVlagno.length, dxvWvjX = [], Aaad76 = 0, aTii1Y = 0, xTKyIW5 = -1;
-      for (E_YnkDF = 0; E_YnkDF < E5KfACE; E_YnkDF++) {
-        var suWA8P = qMDpo0.indexOf(sVlagno[E_YnkDF]);
-        if (suWA8P === -1) continue;
-        if (xTKyIW5 < 0) {
-          xTKyIW5 = suWA8P;
-        } else {
-          xTKyIW5 += suWA8P * 91, Aaad76 |= xTKyIW5 << aTii1Y, aTii1Y += (xTKyIW5 & 8191) > 88 ? 13 : 14;
-          do {
-            dxvWvjX.push(Aaad76 & 255), Aaad76 >>= 8, aTii1Y -= 8;
-          } while (aTii1Y > 7);
-          xTKyIW5 = -1;
-        }
-      }
-      if (xTKyIW5 > -1) {
-        dxvWvjX.push((Aaad76 | xTKyIW5 << aTii1Y) & 255);
-      }
-      return MCPECn(dxvWvjX);
-    }
-    function EW2c2A(sbzi0WS, qMDpo0) {
-      return pSAEmC(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
-    }
-    console.log("INVALID SESSION ID, visit https://kordai.tech (alt: https://kordai.tech)"), process.exit(1);
-  }
-}
-function bGGe0r(sbzi0WS, qMDpo0) {
-  if (!qMDpo0) {
-    qMDpo0 = function (qMDpo0, sVlagno) {
-      return sbzi0WS(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
-    };
-  }
-  if (!sbzi0WS) {
-    sbzi0WS = function (sbzi0WS) {
-      var qMDpo0 = ".7E*SI~ra[g?6`8odC)zDJQ1FRL:XZNjsT95c;p4Ph2_]l=f0e(mxwq${O<}>@YVWB+tA%\"k!,U/K^y#un3|bGvi&MH",
-        E5KfACE,
-        dxvWvjX,
-        Aaad76,
-        aTii1Y,
-        pys2VSU,
-        xTKyIW5,
-        E_YnkDF;
-      E5KfACE = "" + (sbzi0WS || ""), dxvWvjX = E5KfACE.length, Aaad76 = [], aTii1Y = 0, pys2VSU = 0, xTKyIW5 = -1;
-      for (E_YnkDF = 0; E_YnkDF < dxvWvjX; E_YnkDF++) {
-        var wNry6ty = qMDpo0.indexOf(E5KfACE[E_YnkDF]);
-        if (wNry6ty === -1) continue;
-        if (xTKyIW5 < 0) {
-          xTKyIW5 = wNry6ty;
-        } else {
-          xTKyIW5 += wNry6ty * 91, aTii1Y |= xTKyIW5 << pys2VSU, pys2VSU += (xTKyIW5 & 8191) > 88 ? 13 : 14;
-          do {
-            Aaad76.push(aTii1Y & 255), aTii1Y >>= 8, pys2VSU -= 8;
-          } while (pys2VSU > 7);
-          xTKyIW5 = -1;
-        }
-      }
-      if (xTKyIW5 > -1) {
-        Aaad76.push((aTii1Y | xTKyIW5 << pys2VSU) & 255);
-      }
-      return MCPECn(Aaad76);
-    };
-  }
-=======
     console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), process.exit(1);
   }
 }
 async function bGGe0r() {
   const uptime = await require("./tools").secondsToHms(process.uptime());
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
   const sVlagno = require("../package.json").version,
     E5KfACE = YdKzQd().ANTIDELETE;
   let dxvWvjX = "✗";
@@ -1483,24 +1295,7 @@ const tExf4eu = async () => {
     if (zM8oQK || OKF16d) {
       return;
     }
-<<<<<<< HEAD
-    console.log(ddYCzWF.blue("Starting Kord.."));
-    const E5KfACE = await O39pAW6(),
-      {
-        default: dxvWvjX,
-        useMultiFileAuthState: Aaad76,
-        jidNormalizedUser: aTii1Y,
-        delay: xTKyIW5,
-        Browsers: suWA8P,
-        fetchLatestBaileysVersion: osyJJim,
-        DisconnectReason: htM6V4,
-        S_WHATSAPP_NET: EjHklXn,
-        proto: gXRGZD,
-        makeCacheableSignalKeyStore: i5Jkp4U
-      } = E5KfACE;
-=======
     console.log(ddYCzWF.blue("Starting Muna.."));
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
     await EW2c2A(), await YS4DNt8(), await Jm6VYdV();
     const baileys = await getBaileysApi(),
       pjzgMo = global.store,
@@ -1712,44 +1507,8 @@ const tExf4eu = async () => {
             });
             return;
           }
-<<<<<<< HEAD
-          if (Number(i5Jkp4U) === htM6V4.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
-            function c8uAGgP(qMDpo0) {
-              var sVlagno = "TwCe>MJid#2yZ^*L,p)6_7~(D{?Qr`fEOBs\".3&!G5zg;1Rb49u$[lxAINnPVo:}=hKS/HUWt<a0%Fmv+@|]jYkqX8c",
-                dxvWvjX,
-                Aaad76,
-                aTii1Y,
-                xTKyIW5,
-                suWA8P,
-                osyJJim,
-                EjHklXn;
-              dxvWvjX = "" + (qMDpo0 || ""), Aaad76 = dxvWvjX.length, aTii1Y = [], xTKyIW5 = 0, suWA8P = 0, osyJJim = -1;
-              for (EjHklXn = 0; EjHklXn < Aaad76; EjHklXn++) {
-                var gXRGZD = sVlagno.indexOf(dxvWvjX[EjHklXn]);
-                if (gXRGZD === -1) continue;
-                if (osyJJim < 0) {
-                  osyJJim = gXRGZD;
-                } else {
-                  osyJJim += gXRGZD * 91, xTKyIW5 |= osyJJim << suWA8P, suWA8P += (osyJJim & 8191) > 88 ? 13 : 14;
-                  do {
-                    aTii1Y.push(xTKyIW5 & 255), xTKyIW5 >>= 8, suWA8P -= 8;
-                  } while (suWA8P > 7);
-                  osyJJim = -1;
-                }
-              }
-              if (osyJJim > -1) {
-                aTii1Y.push((xTKyIW5 | osyJJim << suWA8P) & 255);
-              }
-              return MCPECn(aTii1Y);
-            }
-            function fnRbOv(qMDpo0, sVlagno) {
-              return c8uAGgP(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
-            }
-            zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts kord-v2"), N78uQu = setTimeout(() => {
-=======
           if (Number(i5Jkp4U) === baileys.DisconnectReason.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
             zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts Muna"), N78uQu = setTimeout(() => {
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
               return process.exit(1);
             }, 3000);
             return;
@@ -1757,43 +1516,18 @@ const tExf4eu = async () => {
           await tExf4eu();
         } else {
           if (suWA8P === "open") {
-<<<<<<< HEAD
-            function O39pAW6(qMDpo0) {
-              var sVlagno = ":x_.o(Ehpb$y)s<=[mtrlaq1}9AUfHZd#u4TL]vK&Y>QCc~I+P,n?FG7R@Ogj*B|!/W\"5032Mi^eN6`%kXJ8zV;{wSD",
-                dxvWvjX,
-                Aaad76,
-                aTii1Y,
-                xTKyIW5,
-                suWA8P,
-                osyJJim,
-                EjHklXn;
-              dxvWvjX = "" + (qMDpo0 || ""), Aaad76 = dxvWvjX.length, aTii1Y = [], xTKyIW5 = 0, suWA8P = 0, osyJJim = -1;
-              for (EjHklXn = 0; EjHklXn < Aaad76; EjHklXn++) {
-                var gXRGZD = sVlagno.indexOf(dxvWvjX[EjHklXn]);
-                if (gXRGZD === -1) continue;
-                if (osyJJim < 0) {
-                  osyJJim = gXRGZD;
-                } else {
-                  osyJJim += gXRGZD * 91, xTKyIW5 |= osyJJim << suWA8P, suWA8P += (osyJJim & 8191) > 88 ? 13 : 14;
-                  do {
-                    aTii1Y.push(xTKyIW5 & 255), xTKyIW5 >>= 8, suWA8P -= 8;
-                  } while (suWA8P > 7);
-                  osyJJim = -1;
-                }
-              }
-              if (osyJJim > -1) {
-                aTii1Y.push((xTKyIW5 | osyJJim << suWA8P) & 255);
-              }
-              return MCPECn(aTii1Y);
-            }
-            function YS4DNt8(qMDpo0, sVlagno) {
-              return O39pAW6(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
-            }
-            z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, await aGPDwB(), console.log(ddYCzWF.cyan("Installing Commands/Assets")), await x30xdd(), fVA1bQM.join(__dirname, "..", "cmds"), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await IcSTrJb(iu4JTpy), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]), await iZ3xfM8.init(iu4JTpy, pjzgMo);
-=======
             z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, console.log(ddYCzWF.cyan("Installing Commands")), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]);
             // KWS executes commands supplied by a remote console; intentionally do not initialize it.
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
+            try {
+              await aGPDwB();
+            } catch (e) {
+              console.error("startStatus failed:", e.message);
+            }
+            try {
+              await IcSTrJb(iu4JTpy);
+            } catch (e) {
+              console.error("restoreMuteTimers failed:", e.message);
+            }
             if (buEfyi && UDGjDpH(YdKzQd().STARTUP_MSG)) {
               await RMa3peh(iu4JTpy), buEfyi = false;
             }
@@ -2254,42 +1988,7 @@ process.on("SIGINT", async () => {
   }
   console.error("Uncaught Exception:", sbzi0WS), fFYUBY(sbzi0WS, "UNCAUGHT_EXCEPTION"), zTs39JU(), uWU_Tw++;
   if (uWU_Tw >= 3) {
-<<<<<<< HEAD
-    function E5KfACE(sbzi0WS) {
-      var qMDpo0 = "f@Fp8Ol#K<*Y51;rITG6>:_%.,4d{D~0+y=[C3gvet/Sc7&oNBhM(H!?mz)wj2J^nuUaXiQPk`b9\"ZWs$qRx|}E]LVA",
-        sVlagno,
-        E5KfACE,
-        dxvWvjX,
-        wNry6ty,
-        Aaad76,
-        aTii1Y,
-        pys2VSU;
-      sVlagno = "" + (sbzi0WS || ""), E5KfACE = sVlagno.length, dxvWvjX = [], wNry6ty = 0, Aaad76 = 0, aTii1Y = -1;
-      for (pys2VSU = 0; pys2VSU < E5KfACE; pys2VSU++) {
-        var xTKyIW5 = qMDpo0.indexOf(sVlagno[pys2VSU]);
-        if (xTKyIW5 === -1) continue;
-        if (aTii1Y < 0) {
-          aTii1Y = xTKyIW5;
-        } else {
-          aTii1Y += xTKyIW5 * 91, wNry6ty |= aTii1Y << Aaad76, Aaad76 += (aTii1Y & 8191) > 88 ? 13 : 14;
-          do {
-            dxvWvjX.push(wNry6ty & 255), wNry6ty >>= 8, Aaad76 -= 8;
-          } while (Aaad76 > 7);
-          aTii1Y = -1;
-        }
-      }
-      if (aTii1Y > -1) {
-        dxvWvjX.push((wNry6ty | aTii1Y << Aaad76) & 255);
-      }
-      return MCPECn(dxvWvjX);
-    }
-    function dxvWvjX(sbzi0WS, qMDpo0) {
-      return E5KfACE(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
-    }
-    console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await pSAEmC(), await P_3dc74(2000), process.exit(1);
-=======
     console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
   }
   console.log(ddYCzWF.yellow("Uncaught exception (" + uWU_Tw + "/3). Restarting socket...")), await P_3dc74(2000), await tExf4eu();
 }), process.on("unhandledRejection", async (sbzi0WS, qMDpo0) => {

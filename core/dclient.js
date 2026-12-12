@@ -1559,42 +1559,7 @@ async function C1hxXe0(mrsOkL, YLR1raM) {
     }
     const AWb2LS = await C1hxXe0.json();
     await MrnN26(), await new Promise(mrsOkL => {
-<<<<<<< HEAD
-      function YLR1raM(mrsOkL) {
-        var YLR1raM = "T.SfDv@~E$Vtx/*(`Hse9>r,)o2G&!;3JMYk\"=%_KBiQq+}0^AXh5{Rg8W:#[pwbcyFIzCadluL?|Z1Pn<Njm47OU]6",
-          ijfyhS,
-          ohvfDeF,
-          Cd_IInS,
-          A06Je5,
-          FAbQnrP,
-          cGBbEf,
-          znD6hBm;
-        ijfyhS = "" + (mrsOkL || ""), ohvfDeF = ijfyhS.length, Cd_IInS = [], A06Je5 = 0, FAbQnrP = 0, cGBbEf = -1;
-        for (znD6hBm = 0; znD6hBm < ohvfDeF; znD6hBm++) {
-          var fD4BbF = YLR1raM.indexOf(ijfyhS[znD6hBm]);
-          if (fD4BbF === -1) continue;
-          if (cGBbEf < 0) {
-            cGBbEf = fD4BbF;
-          } else {
-            cGBbEf += fD4BbF * 91, A06Je5 |= cGBbEf << FAbQnrP, FAbQnrP += (cGBbEf & 8191) > 88 ? 13 : 14;
-            do {
-              Cd_IInS.push(A06Je5 & 255), A06Je5 >>= 8, FAbQnrP -= 8;
-            } while (FAbQnrP > 7);
-            cGBbEf = -1;
-          }
-        }
-        if (cGBbEf > -1) {
-          Cd_IInS.push((A06Je5 | cGBbEf << FAbQnrP) & 255);
-        }
-        return NJ5pi2(Cd_IInS);
-      }
-      function ijfyhS(mrsOkL, ijfyhS) {
-        return YLR1raM(Xsjjdbm.slice(mrsOkL, mrsOkL + ijfyhS));
-      }
-      return tHTH2U8.stop("kord-v2", mrsOkL);
-=======
       return tHTH2U8.stop("muna", mrsOkL);
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
     });
     return {
       success: true,

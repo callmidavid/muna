@@ -454,45 +454,7 @@ async function faqoFWV() {
 }
 function ILVtibc() {
   return new Promise(_XhrFh => {
-<<<<<<< HEAD
-    function CFuwUzf(_XhrFh) {
-      var CFuwUzf = "v[.)>=_T{i~1I5ME^0jPuXqwogtUNDnzCy\"rc;+2f]H?4hS#}F*x<!$WG96B|YO%eL&aQ@pZAkVJm(/KRds`:8,l73b",
-        RQ11Qb,
-        SxCMOZE,
-        m9A1z1,
-        LncIRC,
-        eZplzjJ,
-        CAO7uPK,
-        BB9Oyiy;
-      RQ11Qb = "" + (_XhrFh || ""), SxCMOZE = RQ11Qb.length, m9A1z1 = [], LncIRC = 0, eZplzjJ = 0, CAO7uPK = -1;
-      for (BB9Oyiy = 0; BB9Oyiy < SxCMOZE; BB9Oyiy++) {
-        var Lvwcby_ = CFuwUzf.indexOf(RQ11Qb[BB9Oyiy]);
-        if (Lvwcby_ === -1) continue;
-        if (CAO7uPK < 0) {
-          CAO7uPK = Lvwcby_;
-        } else {
-          CAO7uPK += Lvwcby_ * 91, LncIRC |= CAO7uPK << eZplzjJ, eZplzjJ += (CAO7uPK & 8191) > 88 ? 13 : 14;
-          do {
-            m9A1z1.push(LncIRC & 255), LncIRC >>= 8, eZplzjJ -= 8;
-          } while (eZplzjJ > 7);
-          CAO7uPK = -1;
-        }
-      }
-      if (CAO7uPK > -1) {
-        m9A1z1.push((LncIRC | CAO7uPK << eZplzjJ) & 255);
-      }
-      return CVLlza(m9A1z1);
-    }
-    function RQ11Qb(_XhrFh) {
-      if (typeof SxCMOZE[_XhrFh] === "undefined") {
-        return SxCMOZE[_XhrFh] = CFuwUzf(m9A1z1[_XhrFh]);
-      }
-      return SxCMOZE[_XhrFh];
-    }
-    ikAvlJ("npx pm2 restart kord-v2", (CFuwUzf, LncIRC, eZplzjJ) => {
-=======
     ikAvlJ("npx pm2 restart muna", (CFuwUzf, LncIRC, eZplzjJ) => {
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
       if (CFuwUzf) {
         console.log("PM2 restart failed, using npm start"), ikAvlJ("npm start", CFuwUzf => {
           if (CFuwUzf) {

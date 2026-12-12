@@ -99,7 +99,6 @@ const cWES8y2 = require("chalk"),
     smsg: BSJ_eZA
   } = require("../message"),
   {
-<<<<<<< HEAD
     wtype: fU1CGyi,
     prefix: ahP4nIu,
     getWtype: Z6bC6fc,
@@ -114,12 +113,6 @@ const cWES8y2 = require("chalk"),
   lE9ONU = FWHmSC().OWNER_NUMBER,
   c1Comz = "" + lE9ONU + "@s.whatsapp.net",
   ZdiQB_e = (FWHmSC().WORKTYPE && FWHmSC().WORKTYPE.toLowerCase().trim()) == "public" ? "public" : "private";
-=======
-    Baileys: getBaileysApi
-  } = require("../func"),
-  Kia96E = require("./poll"),
-  KbAfnce = require("./cmd");
->>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
 global.stats = {
   msgc: 0,
   cmdc: new Map(),
@@ -541,7 +534,7 @@ const FoGLQxV = Znmfkn => {
       let LbpPqb;
       const {
           normalizeMessageContent: gYV2ELD
-        } = await getBaileysApi(),
+        } = await vHI_RWD(),
         kUW3qU = gYV2ELD(oQ7Aza.message),
         ZEr7lWO = Boolean(kUW3qU?.pollUpdateMessage);
       if (ZEr7lWO) {
