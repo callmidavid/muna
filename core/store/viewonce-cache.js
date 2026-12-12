@@ -14,7 +14,9 @@
 const MAX_ENTRIES = 100;
 const TTL_MS = 60 * 60 * 1000; // one hour
 
-const WRAPPERS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension'];
+const VIEW_ONCE_WRAPPERS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension'];
+// Containers that may hold the media without being view-once themselves.
+const CONTAINERS = [...VIEW_ONCE_WRAPPERS, 'ephemeralMessage'];
 const MEDIA_TYPES = ['image', 'video', 'audio'];
 
 const entries = new Map();
@@ -28,11 +30,12 @@ function viewOnceMedia(q, requireFlag = true) {
 
   let node = q.message || q;
   let wrapped = false;
-  for (const key of WRAPPERS) {
-    if (node && node[key] && node[key].message) {
-      node = node[key].message;
-      wrapped = true;
-    }
+  // Unwrap up to five nested containers (ephemeral -> viewOnce -> media).
+  for (let depth = 0; depth < 5; depth++) {
+    const key = CONTAINERS.find((k) => node && node[k] && node[k].message);
+    if (!key) break;
+    node = node[key].message;
+    if (VIEW_ONCE_WRAPPERS.includes(key)) wrapped = true;
   }
   if (!node) return null;
 
@@ -41,7 +44,7 @@ function viewOnceMedia(q, requireFlag = true) {
     Boolean(q.viewOnceMessage) ||
     Boolean(q.viewOnceMessageV2) ||
     Boolean(q.viewOnceMessageV2Extension) ||
-    WRAPPERS.includes(q.mtype);
+    VIEW_ONCE_WRAPPERS.includes(q.mtype);
 
   let type = null;
   let media = null;
