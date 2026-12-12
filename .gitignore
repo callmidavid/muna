@@ -1,1 +1,5 @@
 node_modules/
+
+# WhatsApp session credentials (never commit)
+core/session/
+config.env
