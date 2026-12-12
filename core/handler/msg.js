@@ -99,6 +99,7 @@ const cWES8y2 = require("chalk"),
     smsg: BSJ_eZA
   } = require("../message"),
   {
+<<<<<<< HEAD
     wtype: fU1CGyi,
     prefix: ahP4nIu,
     getWtype: Z6bC6fc,
@@ -113,6 +114,12 @@ const cWES8y2 = require("chalk"),
   lE9ONU = FWHmSC().OWNER_NUMBER,
   c1Comz = "" + lE9ONU + "@s.whatsapp.net",
   ZdiQB_e = (FWHmSC().WORKTYPE && FWHmSC().WORKTYPE.toLowerCase().trim()) == "public" ? "public" : "private";
+=======
+    Baileys: getBaileysApi
+  } = require("../func"),
+  Kia96E = require("./poll"),
+  KbAfnce = require("./cmd");
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
 global.stats = {
   msgc: 0,
   cmdc: new Map(),
@@ -534,7 +541,7 @@ const FoGLQxV = Znmfkn => {
       let LbpPqb;
       const {
           normalizeMessageContent: gYV2ELD
-        } = await vHI_RWD(),
+        } = await getBaileysApi(),
         kUW3qU = gYV2ELD(oQ7Aza.message),
         ZEr7lWO = Boolean(kUW3qU?.pollUpdateMessage);
       if (ZEr7lWO) {
@@ -576,7 +583,7 @@ const FoGLQxV = Znmfkn => {
       } else {
         LbpPqb = await BSJ_eZA(Inz7CCK, oQ7Aza, f3lESgw);
       }
-      ngzYzU.updateMessage(LbpPqb), global.stats.msgc++;
+      global.stats.msgc++;
       const FIPeUe = FWHmSC().ALWAYS_ONLINE,
         XuGaZ_ = HGZ_zY(FIPeUe) ? "available" : FWHmSC().BOT_PRESENCE || "unavailable";
       if (LbpPqb.chat !== "120363420506313518@g.us") {

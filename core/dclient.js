@@ -1318,7 +1318,7 @@ async function BQqNgF(mrsOkL, YLR1raM) {
     }
     const p2Lm3IP = await ghDfhG.json();
     await MrnN26(), await new Promise(mrsOkL => {
-      return tHTH2U8.stop("kord-v2", mrsOkL);
+      return tHTH2U8.stop("muna", mrsOkL);
     });
     return {
       success: true,
@@ -1559,6 +1559,7 @@ async function C1hxXe0(mrsOkL, YLR1raM) {
     }
     const AWb2LS = await C1hxXe0.json();
     await MrnN26(), await new Promise(mrsOkL => {
+<<<<<<< HEAD
       function YLR1raM(mrsOkL) {
         var YLR1raM = "T.SfDv@~E$Vtx/*(`Hse9>r,)o2G&!;3JMYk\"=%_KBiQq+}0^AXh5{Rg8W:#[pwbcyFIzCadluL?|Z1Pn<Njm47OU]6",
           ijfyhS,
@@ -1591,6 +1592,9 @@ async function C1hxXe0(mrsOkL, YLR1raM) {
         return YLR1raM(Xsjjdbm.slice(mrsOkL, mrsOkL + ijfyhS));
       }
       return tHTH2U8.stop("kord-v2", mrsOkL);
+=======
+      return tHTH2U8.stop("muna", mrsOkL);
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
     });
     return {
       success: true,
@@ -1764,7 +1768,7 @@ async function IozVe0(mrsOkL) {
       throw new Error("Failed to delete variable: " + BQqNgF);
     }
     await MrnN26(), await new Promise(mrsOkL => {
-      return tHTH2U8.stop("kord-v2", mrsOkL);
+      return tHTH2U8.stop("muna", mrsOkL);
     });
     return {
       success: true,

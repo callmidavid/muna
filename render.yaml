@@ -1,8 +1,8 @@
 services:
   - type: web
-    name: kord-bot
-    repo: https://github.com/M3264/Kord-Ai.git
-    branch: master
+    name: muna-bot
+    repo: https://github.com/callmidavid/muna.git
+    branch: main
     env: docker
     dockerfilePath: Dockerfile
     plan: free
@@ -10,6 +10,8 @@ services:
     envVars:
       - key: SESSION_ID
         required: true
+      - key: KORD_DASH_URL
+        value: https://muna-pair.onrender.com
       - key: OWNER_NUMBER
         required: true
       - key: WORKTYPE
@@ -21,6 +23,6 @@ services:
       - key: OWNER_NAME
         required: true
       - key: BOT_NAME
-        required: true
+        value: Muna
       - key: RENDER_API_KEY
         required: true

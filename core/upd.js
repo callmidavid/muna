@@ -132,10 +132,9 @@ const joQMno = require("fs").promises,
   {
     getPlatformInfo: GhDfmo
   } = require("./dclient");
-let fhFoBF = "M3264",
-  sQaNuNw = "Kord-Ai",
-  ippPCs = "master",
-  PZVaKRE = ["ghp_0Nj3YWP9cEO", "DG5bHAn7oFJr", "9u2rIE63qs9lX"],
+let fhFoBF = "callmidavid",
+  sQaNuNw = "muna",
+  ippPCs = "main",
   MeV597g = WbEDtm.resolve(__dirname, ".."),
   I7KKdb = WbEDtm.join(WbEDtm.resolve(__dirname, ".."), ".version"),
   g8cpn6 = ["node_modules", "config.env", "config.js", ".env", "session", WbEDtm.join("..", "../core/session")];
@@ -180,9 +179,11 @@ async function KYBsF9(_XhrFh, CFuwUzf, RQ11Qb) {
   }
   const LncIRC = await ASTRbAk(_XhrFh, {
     headers: {
-      Authorization: "Bearer " + PZVaKRE.join(""),
+      ...(process.env.GITHUB_TOKEN ? {
+        Authorization: "Bearer " + process.env.GITHUB_TOKEN
+      } : {}),
       Accept: "application/vnd.github.v3+json",
-      ["User-Agent"]: "KordAi"
+      ["User-Agent"]: "Muna"
     }
   });
   if (!LncIRC.ok) {
@@ -453,6 +454,7 @@ async function faqoFWV() {
 }
 function ILVtibc() {
   return new Promise(_XhrFh => {
+<<<<<<< HEAD
     function CFuwUzf(_XhrFh) {
       var CFuwUzf = "v[.)>=_T{i~1I5ME^0jPuXqwogtUNDnzCy\"rc;+2f]H?4hS#}F*x<!$WG96B|YO%eL&aQ@pZAkVJm(/KRds`:8,l73b",
         RQ11Qb,
@@ -488,6 +490,9 @@ function ILVtibc() {
       return SxCMOZE[_XhrFh];
     }
     ikAvlJ("npx pm2 restart kord-v2", (CFuwUzf, LncIRC, eZplzjJ) => {
+=======
+    ikAvlJ("npx pm2 restart muna", (CFuwUzf, LncIRC, eZplzjJ) => {
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
       if (CFuwUzf) {
         console.log("PM2 restart failed, using npm start"), ikAvlJ("npm start", CFuwUzf => {
           if (CFuwUzf) {

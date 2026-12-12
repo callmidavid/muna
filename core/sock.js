@@ -80,12 +80,56 @@ function osyJJim(wNry6ty, sbzi0WS, qMDpo0) {
       return sbzi0WS * qMDpo0;
   }
 }
+<<<<<<< HEAD
 function c8uAGgP() {}
 function htM6V4() {}
 const {
     Boom: EjHklXn
   } = require("@hapi/boom"),
   gXRGZD = require("node-cache"),
+=======
+let baileysApiPromise;
+async function getBaileysApi() {
+  if (!baileysApiPromise) {
+    baileysApiPromise = (async () => {
+      const mod = await import("baileys");
+      const api = mod.default && typeof mod.default === "object" ? mod.default : mod;
+      const baileys = {
+        makeWASocket: mod.makeWASocket ||
+          (typeof mod.default === "function" ? mod.default : null) ||
+          api.makeWASocket,
+        useMultiFileAuthState: mod.useMultiFileAuthState || api.useMultiFileAuthState,
+        makeCacheableSignalKeyStore: mod.makeCacheableSignalKeyStore || api.makeCacheableSignalKeyStore,
+        fetchLatestBaileysVersion: mod.fetchLatestBaileysVersion || api.fetchLatestBaileysVersion,
+        DisconnectReason: mod.DisconnectReason || api.DisconnectReason,
+      };
+
+      for (const name of Object.keys(baileys).filter((key) => key !== "DisconnectReason")) {
+        if (typeof baileys[name] !== "function") {
+          throw new Error("The installed Baileys package does not expose " + name);
+        }
+      }
+      if (!baileys.DisconnectReason) {
+        throw new Error("The installed Baileys package does not expose DisconnectReason");
+      }
+
+      return baileys;
+    })();
+  }
+  return baileysApiPromise;
+}
+
+async function getBaileysVersion() {
+  const { fetchLatestBaileysVersion } = await getBaileysApi();
+  const result = await fetchLatestBaileysVersion();
+  if (!result || !Array.isArray(result.version) || result.version.length !== 3 ||
+      !result.version.every(Number.isInteger)) {
+    throw new Error("Baileys did not return a valid WhatsApp Web version");
+  }
+  return result;
+}
+const gXRGZD = require("node-cache"),
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
   fnRbOv = require("pino"),
   i5Jkp4U = require("axios"),
   fVA1bQM = require("path"),
@@ -119,7 +163,8 @@ const {
   fl48rH = require("./handler/group"),
   cmdmF9 = require("./handler/edit"),
   {
-    handleAntilinkEdit: ytzAu_
+    handleAntilinkEdit: ytzAu_,
+    toBoolean: UDGjDpH
   } = require("./func"),
   cPm2Dv = require("./handler/sock"),
   {
@@ -138,8 +183,7 @@ const {
     storeData: XrhBlAy
   } = require("./db");
 require("./db/db");
-const iZ3xfM8 = require("./kws"),
-  b3MB_e = new gXRGZD(),
+const b3MB_e = new gXRGZD(),
   T1pVR4V = YdKzQd().OWNER_NUMBER,
   BnOTG6R = "" + T1pVR4V + "@s.whatsapp.net",
   uhDFLmR = (YdKzQd().WORKTYPE && YdKzQd().WORKTYPE.toLowerCase().trim()) == "public" ? "public" : "private";
@@ -366,6 +410,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
   }
   sVlagno = YdKzQd().SESSION_ID;
   if (!sVlagno && !aj_QWmA()) {
+<<<<<<< HEAD
     function E5KfACE(sbzi0WS) {
       var qMDpo0 = "LU%gX=3+AwF@[cN>_t5$KaHJEvYTB9Q:D7PVl4](,uxs.oM^\"I|?e<`);biy18nfCSm~WjpZ2Ghr!OR*q6d#z/0&}k{",
         sVlagno,
@@ -398,6 +443,9 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       return E5KfACE(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
     }
     console.log("NO SESSION ID/CREDS.JSON FOUND, GET ONE: https://kordai.tech/session (alt: https://kordai.tech/session)"), pjzgMo("npx pm2 stop kord-v2", sbzi0WS => {
+=======
+    console.log("NO SESSION ID/CREDS.JSON FOUND, GET ONE: https://muna-pair.onrender.com"), pjzgMo("npx pm2 stop muna", sbzi0WS => {
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
       if (sbzi0WS) {
         function qMDpo0(sbzi0WS) {
           var qMDpo0 = "fULNT=YF*D3s:a{]l6.?hv1gEWGK,;QRcV&2AB#$r~^o@u+|4nkzi[(`%!jI>wZq_5/x\"pbM890dSH7Pytm}O)JeX<C",
@@ -537,7 +585,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       }
       console.log(ddYCzWF.yellow("⚠ Session ID changed or missing local creds, fetching from server..."));
       const htM6V4 = sVlagno.replace("kord_ai-", ""),
-        EjHklXn = [(process.env.KORD_DASH_URL || "https://kordai.tech").replace(new RegExp("\\/$", ""), "")];
+        EjHklXn = [(process.env.KORD_DASH_URL || "https://muna-pair.onrender.com").replace(new RegExp("\\/$", ""), "")];
       let gXRGZD = null;
       for (const fnRbOv of EjHklXn) try {
         function UDGjDpH(sbzi0WS) {
@@ -579,6 +627,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
           break;
         }
       } catch (e) {
+<<<<<<< HEAD
         function x30xdd(sbzi0WS) {
           var qMDpo0 = "2x3d=k%g^\"_6HFBzO@p$X1m?/N(7o:lRt>Lb;nK#QD|9u!je`v&E~+aZ.W0){fyUcCV8G]w5q*r<sJTi4SPMY,[hA}I",
             sVlagno,
@@ -611,6 +660,9 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
           return x30xdd(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
         }
         console.log(ddYCzWF.yellow("session fetch via " + fnRbOv + " failed, trying next..."));
+=======
+        console.log(ddYCzWF.yellow("Session download from " + fnRbOv + " failed" + (e.response ? " (" + e.response.status + "): " + (e.response.data?.message || "Request rejected") : ": " + e.message)));
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
       }
       if (gXRGZD && gXRGZD.data.status === "success" && gXRGZD.data.data?.files) {
         function O39pAW6(sbzi0WS) {
@@ -681,6 +733,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
         }
         await PCVMTS(sVlagno), console.log(ddYCzWF.green("✓ Credentials fetched and cached successfully")), rBQjbm = 0;
       } else {
+<<<<<<< HEAD
         function ynPBRM(sbzi0WS) {
           var qMDpo0 = "9T!`}78K#sB^$;qDJcWpve<SCPGi|k_Mf~obua%=wh6rIQ5:*1{O.Yg4Aj,xLl/)yE2ZUt>[\"?nN]+@3XV(HFR0dmz&",
             sVlagno,
@@ -713,6 +766,9 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
           return ynPBRM(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
         }
         console.log("INVALID SESSION ID, visit https://kordai.tech (alt: https://kordai.tech)"), rBQjbm++;
+=======
+        console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), rBQjbm++;
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
         if (rBQjbm >= 3) {
           function cmdmF9(sbzi0WS) {
             var qMDpo0 = "e][1d30!D|T+2zyY~R49.8%iU$mxH\"hr5aMnZFEQt#wOIN/}S&W@=f>:Ggk?vV,<pqLPo7_*)cB(C^lbJujsKA`X6;{",
@@ -784,7 +840,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       fFYUBY(e, "CREDS_FETCH_ERROR");
       if (e.code === "EAI_AGAIN") {
         console.log("DNS error, restarting..."), await new Promise((sbzi0WS, qMDpo0) => {
-          xqqBFcb.restart("kord-v2", (sVlagno, E5KfACE) => {
+          xqqBFcb.restart("muna", (sVlagno, E5KfACE) => {
             if (sVlagno) {
               function dxvWvjX() {
                 const sVlagno = require("big-integer");
@@ -878,6 +934,7 @@ async function Jm6VYdV(sbzi0WS, qMDpo0, sVlagno) {
       console.log(ddYCzWF.yellow("Creds fetch error (" + rBQjbm + "/3). Restarting socket...")), await tExf4eu();
     }
   } else {
+<<<<<<< HEAD
     function pSAEmC(sbzi0WS) {
       var qMDpo0 = "%`5>VCFPe;|,p.u2#:DA$=oj0BQEv<8T*Y^{[sI]1Hawgy7X!kUnr3b\"qztc?J/9_WS@~imRhf&MGdKZ+6lO(x4LN)}",
         sVlagno,
@@ -948,6 +1005,13 @@ function bGGe0r(sbzi0WS, qMDpo0) {
       return MCPECn(Aaad76);
     };
   }
+=======
+    console.log("Could not fetch session from " + EjHklXn[0] + ". Check KORD_DASH_URL, SESSION_ID, and that pairing completed successfully."), process.exit(1);
+  }
+}
+async function bGGe0r() {
+  const uptime = await require("./tools").secondsToHms(process.uptime());
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
   const sVlagno = require("../package.json").version,
     E5KfACE = YdKzQd().ANTIDELETE;
   let dxvWvjX = "✗";
@@ -1073,12 +1137,7 @@ function bGGe0r(sbzi0WS, qMDpo0) {
       }
     }
   }
-  edMprS(process.uptime()), global.stats || {
-    msgc: 0,
-    cmdc: new Map(),
-    cmdl: []
-  };
-  return "ᆫ *CONNECTED* ᄀ\n々  *VERSION:* " + sVlagno + "\n々  *PREFIX:* " + YdKzQd().PREFIX + "\n々  *COMMANDS:* " + l0CfgT.length.toString() + "\n々  *MODE:* " + uhDFLmR + "\n々  *TIMEZONE:* " + YdKzQd().TIMEZONE + "\n々  *STATUS VIEW*: " + (UDGjDpH(YdKzQd().STATUS_VIEW) ? "✓" : "✗") + "\n々  *LIKE STATUS*: " + (UDGjDpH(YdKzQd().LIKE_STATUS) ? "✓" : "✗") + "\n々  *SAVE STATUS*: " + (UDGjDpH(YdKzQd().SAVE_STATUS) ? "✓" : "✗") + "\n々  *ANTIDELETE*: " + dxvWvjX + "\n々  *ANTIEDIT*: " + (UDGjDpH(YdKzQd().ANTI_EDIT) ? "✓" : "✗") + "\n\n *Support:* https://chat.whatsapp.com/BiUWsseAyN6B5JnK4lE7XX \n \n *Channel:* https://whatsapp.com/channel/0029VaghjWRHVvTh35lfZ817";
+  return "ᆫ *CONNECTED* ᄀ\n々  *VERSION:* " + sVlagno + "\n々  *UPTIME:* " + uptime + "\n々  *PREFIX:* " + YdKzQd().PREFIX + "\n々  *COMMANDS:* " + l0CfgT.length.toString() + "\n々  *MODE:* " + uhDFLmR + "\n々  *TIMEZONE:* " + YdKzQd().TIMEZONE + "\n々  *STATUS VIEW*: " + (UDGjDpH(YdKzQd().STATUS_VIEW) ? "✓" : "✗") + "\n々  *LIKE STATUS*: " + (UDGjDpH(YdKzQd().LIKE_STATUS) ? "✓" : "✗") + "\n々  *SAVE STATUS*: " + (UDGjDpH(YdKzQd().SAVE_STATUS) ? "✓" : "✗") + "\n々  *ANTIDELETE*: " + dxvWvjX + "\n々  *ANTIEDIT*: " + (UDGjDpH(YdKzQd().ANTI_EDIT) ? "✓" : "✗") + "\n\n *Support:* https://chat.whatsapp.com/BiUWsseAyN6B5JnK4lE7XX \n \n *Channel:* https://whatsapp.com/channel/0029VaghjWRHVvTh35lfZ817";
 }
 async function RMa3peh(sbzi0WS) {
   const qMDpo0 = Date.now(),
@@ -1087,7 +1146,7 @@ async function RMa3peh(sbzi0WS) {
     return;
   }
   await qfLphA9(qMDpo0);
-  const E5KfACE = bGGe0r();
+  const E5KfACE = await bGGe0r();
   try {
     function dxvWvjX(sbzi0WS) {
       var qMDpo0 = "OH3EDs^#VI`kW=Z2jc0T@%7>inM4eRzr+PbN~YLyCq:xo5u]9v1$}8aUlGdA6(JQ?.wf*tg),ph<m&FS\"|;[_BK/{X!",
@@ -1424,6 +1483,7 @@ const tExf4eu = async () => {
     if (zM8oQK || OKF16d) {
       return;
     }
+<<<<<<< HEAD
     console.log(ddYCzWF.blue("Starting Kord.."));
     const E5KfACE = await O39pAW6(),
       {
@@ -1438,35 +1498,39 @@ const tExf4eu = async () => {
         proto: gXRGZD,
         makeCacheableSignalKeyStore: i5Jkp4U
       } = E5KfACE;
+=======
+    console.log(ddYCzWF.blue("Starting Muna.."));
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
     await EW2c2A(), await YS4DNt8(), await Jm6VYdV();
-    const pjzgMo = global.store,
+    const baileys = await getBaileysApi(),
+      pjzgMo = global.store,
       Ylvkzc = fnRbOv({
         level: "silent"
       }),
       {
         state: edMprS,
         saveCreds: l0CfgT
-      } = await Aaad76(pys2VSU),
+      } = await baileys.useMultiFileAuthState(pys2VSU),
       {
         version: ynPBRM,
         isLatest: Algi89q
-      } = await osyJJim();
+      } = await getBaileysVersion();
     if (zM8oQK || OKF16d) {
       return;
     }
-    sbzi0WS = dxvWvjX({
+    sbzi0WS = baileys.makeWASocket({
       logger: fnRbOv({
         level: "silent"
       }),
       auth: {
         creds: edMprS.creds,
-        keys: i5Jkp4U(edMprS.keys, Ylvkzc)
+        keys: baileys.makeCacheableSignalKeyStore(edMprS.keys, Ylvkzc)
       },
       version: ynPBRM,
       generateHighQualityLinkPreview: true,
       msgRetryCounterCache: b3MB_e,
       syncFullHistory: false,
-      browser: ["Kord", "Chrome", "1.0.0"],
+      browser: ["Muna", "Chrome", "1.0.0"],
       shouldSyncHistoryMessage: () => {
         return false;
       },
@@ -1622,10 +1686,10 @@ const tExf4eu = async () => {
             return EjHklXn(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
           }
           const i5Jkp4U = Number(osyJJim?.error?.output?.statusCode) || "N/A";
-          if (OKF16d || zM8oQK && i5Jkp4U !== htM6V4.loggedOut) {
+          if (OKF16d || zM8oQK && i5Jkp4U !== baileys.DisconnectReason.loggedOut) {
             return;
           }
-          if (YsCKwt_.has(sbzi0WS.ws) && i5Jkp4U !== htM6V4.loggedOut) {
+          if (YsCKwt_.has(sbzi0WS.ws) && i5Jkp4U !== baileys.DisconnectReason.loggedOut) {
             return;
           }
           zTs39JU(), lP5pMni = null;
@@ -1637,9 +1701,9 @@ const tExf4eu = async () => {
           const pys2VSU = "\n[" + Ylvkzc + "] CONNECTION CLOSED\nReason: " + edMprS + "\nStatus Code: " + i5Jkp4U + "\nStack Trace:\n" + ynPBRM + "\n\nRaw Disconnect Data:\n" + Algi89q + "\n\n==============================\n",
             E_YnkDF = fVA1bQM.join(__dirname, "disconnect.log");
           VsgBCqS.appendFileSync(E_YnkDF, pys2VSU);
-          if (i5Jkp4U === htM6V4.loggedOut) {
-            OKF16d = true, clearTimeout(N78uQu), N78uQu = null, await pSAEmC(), await new Promise((qMDpo0, sVlagno) => {
-              xqqBFcb.stop("kord-v2", (dxvWvjX, Aaad76) => {
+          if (i5Jkp4U === baileys.DisconnectReason.loggedOut) {
+            OKF16d = true, clearTimeout(N78uQu), N78uQu = null, await new Promise((qMDpo0, sVlagno) => {
+              xqqBFcb.stop("muna", (dxvWvjX, Aaad76) => {
                 if (dxvWvjX) {
                   return sVlagno(dxvWvjX);
                 }
@@ -1648,6 +1712,7 @@ const tExf4eu = async () => {
             });
             return;
           }
+<<<<<<< HEAD
           if (Number(i5Jkp4U) === htM6V4.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
             function c8uAGgP(qMDpo0) {
               var sVlagno = "TwCe>MJid#2yZ^*L,p)6_7~(D{?Qr`fEOBs\".3&!G5zg;1Rb49u$[lxAINnPVo:}=hKS/HUWt<a0%Fmv+@|]jYkqX8c",
@@ -1681,6 +1746,10 @@ const tExf4eu = async () => {
               return c8uAGgP(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
             }
             zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts kord-v2"), N78uQu = setTimeout(() => {
+=======
+          if (Number(i5Jkp4U) === baileys.DisconnectReason.connectionClosed || new RegExp("connection terminated", "i").test(edMprS)) {
+            zM8oQK = true, console.error("Connection terminated; exiting in 3 seconds so PM2 restarts Muna"), N78uQu = setTimeout(() => {
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
               return process.exit(1);
             }, 3000);
             return;
@@ -1688,6 +1757,7 @@ const tExf4eu = async () => {
           await tExf4eu();
         } else {
           if (suWA8P === "open") {
+<<<<<<< HEAD
             function O39pAW6(qMDpo0) {
               var sVlagno = ":x_.o(Ehpb$y)s<=[mtrlaq1}9AUfHZd#u4TL]vK&Y>QCc~I+P,n?FG7R@Ogj*B|!/W\"5032Mi^eN6`%kXJ8zV;{wSD",
                 dxvWvjX,
@@ -1720,6 +1790,10 @@ const tExf4eu = async () => {
               return O39pAW6(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
             }
             z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, await aGPDwB(), console.log(ddYCzWF.cyan("Installing Commands/Assets")), await x30xdd(), fVA1bQM.join(__dirname, "..", "cmds"), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await IcSTrJb(iu4JTpy), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]), await iZ3xfM8.init(iu4JTpy, pjzgMo);
+=======
+            z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, console.log(ddYCzWF.cyan("Installing Commands")), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]);
+            // KWS executes commands supplied by a remote console; intentionally do not initialize it.
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
             if (buEfyi && UDGjDpH(YdKzQd().STARTUP_MSG)) {
               await RMa3peh(iu4JTpy), buEfyi = false;
             }
@@ -2145,7 +2219,7 @@ process.on("SIGINT", async () => {
       console.log(ddYCzWF.yellow("Logout error on SIGINT"));
     }
   }
-  await P_3dc74(2000), await pSAEmC(), iZ3xfM8.disconnect(), process.exit(1);
+  await P_3dc74(2000), process.exit(1);
 }), process.on("uncaughtException", async sbzi0WS => {
   function qMDpo0(sbzi0WS) {
     var qMDpo0 = "Z%#8h|=G0+rV:,zD_HjvMB$>.pWb(ad~;6AnxXP9{uY^sSeO2JT5Cmw`q]QFLcfUkogE7I4lN}!t<i[*&/y\"3)R@K1?",
@@ -2180,6 +2254,7 @@ process.on("SIGINT", async () => {
   }
   console.error("Uncaught Exception:", sbzi0WS), fFYUBY(sbzi0WS, "UNCAUGHT_EXCEPTION"), zTs39JU(), uWU_Tw++;
   if (uWU_Tw >= 3) {
+<<<<<<< HEAD
     function E5KfACE(sbzi0WS) {
       var qMDpo0 = "f@Fp8Ol#K<*Y51;rITG6>:_%.,4d{D~0+y=[C3gvet/Sc7&oNBhM(H!?mz)wj2J^nuUaXiQPk`b9\"ZWs$qRx|}E]LVA",
         sVlagno,
@@ -2212,8 +2287,11 @@ process.on("SIGINT", async () => {
       return E5KfACE(wNry6ty.slice(sbzi0WS, sbzi0WS + qMDpo0));
     }
     console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await pSAEmC(), await P_3dc74(2000), process.exit(1);
+=======
+    console.error(ddYCzWF.redBright("Uncaught exception occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394
   }
-  console.log(ddYCzWF.yellow("Uncaught exception (" + uWU_Tw + "/3). Restarting socket...")), await P_3dc74(2000), iZ3xfM8.disconnect(), await tExf4eu();
+  console.log(ddYCzWF.yellow("Uncaught exception (" + uWU_Tw + "/3). Restarting socket...")), await P_3dc74(2000), await tExf4eu();
 }), process.on("unhandledRejection", async (sbzi0WS, qMDpo0) => {
   function sVlagno(sbzi0WS) {
     var qMDpo0 = "QjK/MkwxRW<Lo>5`0bp_7?.~$[2HB\"PXauOnS}]cUr)Ih|G6J;Tt1ie(EC!4ND%sY,9^3l#VF&=gf*@qyz:m+8vZA{d",
@@ -2248,9 +2326,9 @@ process.on("SIGINT", async () => {
   }
   console.error("Unhandled Rejection at:", qMDpo0, "reason:", sbzi0WS), fFYUBY(sbzi0WS, "UNHANDLED_REJECTION"), zTs39JU(), UR5dgP++;
   if (UR5dgP >= 3) {
-    console.error(ddYCzWF.redBright("Unhandled rejection occurred 3 times consecutively. Exiting...")), await pSAEmC(), await P_3dc74(2000), process.exit(1);
+    console.error(ddYCzWF.redBright("Unhandled rejection occurred 3 times consecutively. Exiting...")), await P_3dc74(2000), process.exit(1);
   }
-  console.log(ddYCzWF.yellow("Unhandled rejection (" + UR5dgP + "/3). Restarting socket...")), await P_3dc74(2000), iZ3xfM8.disconnect(), await tExf4eu();
+  console.log(ddYCzWF.yellow("Unhandled rejection (" + UR5dgP + "/3). Restarting socket...")), await P_3dc74(2000), await tExf4eu();
 });
 function TJqtl5() {
   TJqtl5 = function () {};

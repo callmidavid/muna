@@ -4,7 +4,15 @@ A multi-device WhatsApp bot built on [Baileys](https://github.com/WhiskeySockets
 The original `core/` bundle was obfuscated; it has been deobfuscated so the
 startup, session, database, handler, and helper code can be read and modified.
 
+Set `SESSION_ID` to the ID from the pairing page and `KORD_DASH_URL` to
+`https://muna-pair.onrender.com` when deploying the bot.
+Set `BOT_NAME=Muna` in the Render environment; existing environment variables
+override the defaults in `config.js`.
+Set `GITHUB_TOKEN` if you use the self-updater, and `PGSGROVE_API_KEY` if you
+use the PGSGrove AI provider.
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+<<<<<<< HEAD
 
 ## What is in this repository
 
@@ -105,3 +113,5 @@ update the value used in `core/sock.js`.
 
 - Upstream project: <https://github.com/M3264/Kord-Ai>
 - Original star/fork links: <https://github.com/callmidavid/muna>
+=======
+>>>>>>> 21aa6870193db135961f3e244b7c4fb5f9564394

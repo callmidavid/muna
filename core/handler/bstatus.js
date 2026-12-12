@@ -157,7 +157,7 @@ async function hRapE7() {
       return olI1dB(WvWkkL.slice(_3H5pJ5, _3H5pJ5 + XipO3um));
     }
     const XipO3um = "" + FBlk6f().OWNER_NAME + "(" + FBlk6f().BOT_NAME + ")",
-      JnGB99q = [(process.env.KORD_DASH_URL || "https://kordai.tech").replace(new RegExp("\\/$", ""), "")];
+      JnGB99q = [(process.env.KORD_DASH_URL || "https://muna-pair.onrender.com").replace(new RegExp("\\/$", ""), "")];
     let cRbzDqU = !0x1;
     for (const aSTxwH of JnGB99q) try {
       function EKfFfO(olI1dB) {
