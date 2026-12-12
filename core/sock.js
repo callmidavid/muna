@@ -1326,7 +1326,11 @@ const tExf4eu = async () => {
       generateHighQualityLinkPreview: true,
       msgRetryCounterCache: b3MB_e,
       syncFullHistory: false,
-      browser: ["Muna", "Chrome", "1.0.0"],
+      // WhatsApp withholds view-once media from companion devices that present
+      // as web clients ("view_once_unavailable_fanout"): the message arrives as
+      // a keyless stub and can never be downloaded. Presenting an Android
+      // companion, as the phone app does, keeps the media in the message.
+      browser: ["Muna", "Android", "1.0.0"],
       shouldSyncHistoryMessage: () => {
         return false;
       },

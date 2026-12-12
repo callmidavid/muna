@@ -90,6 +90,13 @@ function remember(raw) {
     if (!id) return;
     if (raw.key.remoteJid === 'status@broadcast') return;
 
+    if (!raw.message && raw.key && raw.key.isViewOnce) {
+      // WhatsApp told us a view-once exists but withheld its content. Logged so
+      // a run tells us whether the connection is still seen as a web client.
+      console.log("[vv-cache] withheld view-once " + id + " (no message, isViewOnce)");
+      return;
+    }
+
     const found = viewOnceMedia(raw, true);
     if (!found) return;
     if (!hasDownloadKeys(found.media)) {
