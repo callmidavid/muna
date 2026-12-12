@@ -371,6 +371,8 @@ kord({
     const cached = getCachedViewOnce(m.quoted && m.quoted.id)
     console.log("[vv] quoted=" + (m.quoted?.mtype || "none") +
       " viewOnce=" + (m.quoted?.viewOnce === true) +
+      " fromMe=" + (m.quoted?.fromMe === true) +
+      " id=" + (m.quoted?.id || "none") +
       " keys=" + (m.quoted ? Object.keys(m.quoted).slice(0, 12).join("|") : "") +
       " detected=" + (found ? found.type : "none") +
       " cached=" + (cached ? cached.type : "none"))
@@ -382,21 +384,67 @@ kord({
     const download = (item) =>
       m.client.dlandsave({ ...item.media, mtype: item.type + "Message" })
 
-    try {
-      file = await download(found)
-    } catch (directErr) {
-      // Last resort: reload the original message from the store.
-      console.error("[vv] download failed, trying stored original:", directErr.message)
-      let alt = null
+    // The quoted reply never carries media keys, and WhatsApp does not sync a
+    // view-once you sent from your phone to linked devices, so the cache may be
+    // empty. Ask the phone to resend the original message, which does have its
+    // keys; Baileys turns the answer into a normal messages.upsert that the
+    // bot caches.
+    const resolveOriginal = async () => {
       try {
         const loadOriginal = m.getQuotedObj || m.getQuotedMessage
         const original = typeof loadOriginal === "function" ? await loadOriginal.call(m) : null
-        alt = original && viewOnceMedia(original, false)
+        const alt = original && viewOnceMedia(original, false)
+        if (alt) {
+          console.log("[vv] using stored original, detected=" + alt.type)
+          return alt
+        }
       } catch (loadErr) {
         console.error("[vv] stored original failed:", loadErr.message)
       }
+
+      const id = m.quoted && m.quoted.id
+      if (!id || typeof m.client.requestPlaceholderResend !== "function") return null
+
+      const chat = (m.quoted && m.quoted.chat) || m.chat
+      const request = async (fromMe, tries) => {
+        const key = { remoteJid: chat, fromMe, id }
+        if (m.quoted && m.quoted.sender) key.participant = m.quoted.sender
+        console.log("[vv] asking the phone to resend " + id + " (fromMe=" + fromMe + ")")
+        try {
+          await m.client.requestPlaceholderResend(key)
+        } catch (resendErr) {
+          console.error("[vv] resend request failed:", resendErr.message)
+          return null
+        }
+        for (let attempt = 0; attempt < tries; attempt++) {
+          await new Promise((resolve) => setTimeout(resolve, 700))
+          const fresh = getCachedViewOnce(id)
+          if (fresh) return fresh
+        }
+        return null
+      }
+
+      // Try the parsed direction first, then the other one: the quote's fromMe
+      // is the one field we cannot verify from the payload alone.
+      const first = Boolean(m.quoted && m.quoted.fromMe)
+      // The first window must outlast Baileys' own resend cache, otherwise the
+      // retry in the other direction is dropped as a duplicate.
+      let fresh = await request(first, 16)
+      if (!fresh) fresh = await request(!first, 12)
+      if (fresh) {
+        console.log("[vv] phone resent the original (" + fresh.type + ")")
+        return fresh
+      }
+      console.warn("[vv] phone did not resend the original in time")
+      return null
+    }
+
+    try {
+      file = await download(found)
+    } catch (directErr) {
+      console.error("[vv] quoted copy has no media keys:", directErr.message)
+      const alt = await resolveOriginal()
       if (!alt) throw directErr
-      console.log("[vv] using stored original, detected=" + alt.type)
       found = alt
       file = await download(alt)
     }

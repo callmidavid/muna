@@ -91,7 +91,14 @@ function remember(raw) {
     if (raw.key.remoteJid === 'status@broadcast') return;
 
     const found = viewOnceMedia(raw, true);
-    if (!found || !hasDownloadKeys(found.media)) return;
+    if (!found) return;
+    if (!hasDownloadKeys(found.media)) {
+      // A placeholder/keyless copy: log its shape so we can tell whether a
+      // resend from the phone actually carried the media or not.
+      console.log("[vv-cache] keyless view-once " + id + " keys=" +
+        Object.keys(found.media).slice(0, 15).join("|"));
+      return;
+    }
 
     entries.set(id, { type: found.type, media: found.media, caption: found.caption, storedAt: Date.now() });
     trim();
