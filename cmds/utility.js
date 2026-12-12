@@ -408,7 +408,10 @@ kord({
       const chat = (m.quoted && m.quoted.chat) || m.chat
       const request = async (fromMe, tries) => {
         const key = { remoteJid: chat, fromMe, id }
-        if (m.quoted && m.quoted.sender) key.participant = m.quoted.sender
+        // participant only matters in groups; a stray one breaks the lookup in DMs
+        if (m.quoted && m.quoted.sender && String(chat).endsWith("@g.us")) {
+          key.participant = m.quoted.sender
+        }
         console.log("[vv] asking the phone to resend " + id + " (fromMe=" + fromMe + ")")
         try {
           await m.client.requestPlaceholderResend(key)
