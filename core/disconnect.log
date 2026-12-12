@@ -52,3 +52,163 @@ Raw Disconnect Data:
 }
 
 ==============================
+
+[2026-12-12T17:02:55.455Z] UNCAUGHT_EXCEPTION
+Message: listen EADDRINUSE: address already in use :::5000
+Stack Trace:
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at run (/home/king-dav/Documents/muna/index.js:17:14)
+    at Object.<anonymous> (/home/king-dav/Documents/muna/index.js:40:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Raw Error Data:
+{
+  "code": "EADDRINUSE",
+  "errno": -98,
+  "syscall": "listen",
+  "address": "::",
+  "port": 5000
+}
+
+==============================
+
+[2026-12-12T17:03:04.615Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-12T17:03:04.615Z"
+}
+
+==============================
+
+[2026-12-12T17:03:12.519Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-12T17:03:12.519Z"
+}
+
+==============================
+
+[2026-12-12T17:03:19.778Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-12T17:03:19.778Z"
+}
+
+==============================
+
+[2026-12-12T17:03:27.448Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-12T17:03:27.448Z"
+}
+
+==============================
+
+[2026-12-12T17:03:59.769Z] UNCAUGHT_EXCEPTION
+Message: listen EADDRINUSE: address already in use :::5000
+Stack Trace:
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at run (/home/king-dav/Documents/muna/index.js:17:14)
+    at Object.<anonymous> (/home/king-dav/Documents/muna/index.js:40:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Raw Error Data:
+{
+  "code": "EADDRINUSE",
+  "errno": -98,
+  "syscall": "listen",
+  "address": "::",
+  "port": 5000
+}
+
+==============================
+
+[2026-12-12T17:04:09.052Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-12T17:04:09.052Z"
+}
+
+==============================
+
+[2026-12-12T17:04:16.391Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-12T17:04:16.391Z"
+}
+
+==============================
