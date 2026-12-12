@@ -20,6 +20,7 @@ const {
 } = require('jimp')
 const ffmpeg = require('fluent-ffmpeg');
 const http = require('http')
+const { viewOnceMedia, get: getCachedViewOnce } = require("../core/store/viewonce-cache")
 
 function screenshotTarget(input) {
     const text = String(input || '').trim()
@@ -339,61 +340,8 @@ try {
 }
 })
 
-const VIEW_ONCE_WRAPPERS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension']
-const MEDIA_TYPES = ['image', 'video', 'audio']
-
-// Reads a quoted message and returns { type, media, caption } when it carries
-// media, or null. WhatsApp shapes differ by client: sometimes the quote is a
-// wrapper (viewOnceMessageV2 -> message -> imageMessage), sometimes it is the
-// bare media proto (imageMessage with its own viewOnce flag), so both are
-// accepted. Pass requireFlag = false when the user explicitly asked for the
-// media, since WhatsApp often drops the viewOnce flag from quoted messages.
-function viewOnceMedia(q, requireFlag = true) {
-  if (!q) return null
-
-  let node = q.message || q
-  let wrapped = false
-  for (const key of VIEW_ONCE_WRAPPERS) {
-    if (node && node[key] && node[key].message) {
-      node = node[key].message
-      wrapped = true
-    }
-  }
-  if (!node) return null
-
-  const looksViewOnce = wrapped ||
-    q.viewOnce === true ||
-    Boolean(q.viewOnceMessage) ||
-    Boolean(q.viewOnceMessageV2) ||
-    Boolean(q.viewOnceMessageV2Extension) ||
-    VIEW_ONCE_WRAPPERS.includes(q.mtype)
-
-  let type = null
-  let media = null
-
-  if (node.imageMessage) {
-    type = 'image'
-    media = node.imageMessage
-  } else if (node.videoMessage) {
-    type = 'video'
-    media = node.videoMessage
-  } else if (node.audioMessage) {
-    type = 'audio'
-    media = node.audioMessage
-  } else if (MEDIA_TYPES.includes(String(q.mtype || '').replace('Message', ''))) {
-    // Already unwrapped by the core: quoted *is* the media proto.
-    type = String(q.mtype).replace('Message', '').toLowerCase()
-    media = node
-  } else if (typeof node.mimetype === 'string' && MEDIA_TYPES.includes(node.mimetype.split('/')[0])) {
-    type = node.mimetype.split('/')[0]
-    media = node
-  }
-
-  if (!media || !type) return null
-  if (requireFlag && !looksViewOnce && media.viewOnce !== true) return null
-
-  return { type, media, caption: media.caption || '' }
-}
+// viewOnceMedia() now comes from core/store/viewonce-cache: it is the same
+// shape detector used when the original view-once is cached on arrival.
 
 function viewOncePayload(found, url) {
   if (found.type === 'image') return { image: { url }, caption: found.caption }
@@ -418,26 +366,39 @@ kord({
     // The user asked for this media explicitly, so do not insist on the
     // viewOnce flag: WhatsApp strips it from many quoted messages.
     let found = viewOnceMedia(m.quoted, false)
+    // Quoted replies to a view-once lose their media keys. The original, with
+    // its keys, is cached when it arrives; use that when we have it.
+    const cached = getCachedViewOnce(m.quoted && m.quoted.id)
     console.log("[vv] quoted=" + (m.quoted?.mtype || "none") +
       " viewOnce=" + (m.quoted?.viewOnce === true) +
       " keys=" + (m.quoted ? Object.keys(m.quoted).slice(0, 12).join("|") : "") +
-      " detected=" + (found ? found.type : "none"))
+      " detected=" + (found ? found.type : "none") +
+      " cached=" + (cached ? cached.type : "none"))
+    if (cached) found = cached
     if (!found) return await m.send("_*𝌫 Reply To A Viewonce Message*_")
 
     // mtype makes the downloader pick the right media kind even when the
     // quoted media has no usable mimetype.
+    const download = (item) =>
+      m.client.dlandsave({ ...item.media, mtype: item.type + "Message" })
+
     try {
-      file = await m.client.dlandsave({ ...found.media, mtype: found.type + "Message" })
+      file = await download(found)
     } catch (directErr) {
-      // The quoted snapshot can be stripped of its media keys. Fall back to
-      // the original message, which the bot stored when it arrived.
-      console.error("[vv] quoted download failed, trying stored message:", directErr.message)
-      const loadOriginal = m.getQuotedObj || m.getQuotedMessage
-      const original = typeof loadOriginal === "function" ? await loadOriginal.call(m) : null
-      const alt = original && viewOnceMedia(original, false)
+      // Last resort: reload the original message from the store.
+      console.error("[vv] download failed, trying stored original:", directErr.message)
+      let alt = null
+      try {
+        const loadOriginal = m.getQuotedObj || m.getQuotedMessage
+        const original = typeof loadOriginal === "function" ? await loadOriginal.call(m) : null
+        alt = original && viewOnceMedia(original, false)
+      } catch (loadErr) {
+        console.error("[vv] stored original failed:", loadErr.message)
+      }
       if (!alt) throw directErr
+      console.log("[vv] using stored original, detected=" + alt.type)
       found = alt
-      file = await m.client.dlandsave({ ...alt.media, mtype: alt.type + "Message" })
+      file = await download(alt)
     }
 
     const msg = viewOncePayload(found, file)
@@ -478,7 +439,9 @@ kord({
     const needle = String(config().VV_CMD || "").toLowerCase()
     if (!needle || !String(text || "").toLowerCase().includes(needle)) return
 
-    const found = viewOnceMedia(m.quoted)
+    let found = viewOnceMedia(m.quoted)
+    const cached = getCachedViewOnce(m.quoted && m.quoted.id)
+    if (cached) found = cached
     if (!found) return
 
     const damn = await m.client.dlandsave({ ...found.media, mtype: found.type + "Message" })

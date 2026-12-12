@@ -157,6 +157,7 @@ const gXRGZD = require("node-cache"),
     handleAntilinkEdit: ytzAu_
   } = require("./func"),
   cPm2Dv = require("./handler/sock"),
+  viewOnce = require("./store/viewonce-cache"),
   {
     antidelete: VGZpEL
   } = require("./handler/del"),
@@ -1640,6 +1641,11 @@ const tExf4eu = async () => {
           console.error("antilink edit error:", error.message);
         }
         const rBQjbm = uhDFLmR.messages[0];
+        // Keep view-once media while its keys are present: a reply quoting it
+        // later carries no url/directPath/mediaKey and cannot be downloaded.
+        for (const incoming of uhDFLmR.messages) {
+          viewOnce.remember(incoming);
+        }
         if (rBQjbm.message?.protocolMessage?.type === 0) {
           await VGZpEL(iu4JTpy, rBQjbm, {
             store: pjzgMo
