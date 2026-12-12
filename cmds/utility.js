@@ -339,24 +339,44 @@ try {
 }
 })
 
-function getQ(q) {
-  if (q?.mtype === 'viewOnceMessageV2') {
-    if (q?.message?.imageMessage) return 'image'
-    if (q?.message?.videoMessage) return 'video'
-    if (q?.message?.audioMessage) return 'audio'
+const VIEW_ONCE_WRAPPERS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension']
+
+// Reads a quoted view-once message and returns { type, media, caption }, or
+// null when the quote is not view-once. WhatsApp clients disagree on the
+// shape: some send a wrapper (viewOnceMessageV2 -> message), others send the
+// bare media with viewOnce: true, so both are accepted.
+function viewOnceMedia(q) {
+  if (!q) return null
+
+  let node = q.message || q
+  let wrapped = false
+  for (const key of VIEW_ONCE_WRAPPERS) {
+    if (node && node[key] && node[key].message) {
+      node = node[key].message
+      wrapped = true
+    }
   }
+  if (!node) return null
 
-  if (q?.mtype === 'imageMessage') return 'image'
-  if (q?.mtype === 'videoMessage') return 'video'  
-  if (q?.mtype === 'audioMessage') return 'audio'
+  const looksViewOnce = wrapped ||
+    q.viewOnce === true ||
+    Boolean(q.viewOnceMessage) ||
+    Boolean(q.viewOnceMessageV2) ||
+    Boolean(q.viewOnceMessageV2Extension) ||
+    VIEW_ONCE_WRAPPERS.includes(q.mtype)
 
-  const msg = q?.message || q
+  const media = node.imageMessage || node.videoMessage || node.audioMessage || null
+  if (!media) return null
+  if (!looksViewOnce && media.viewOnce !== true) return null
 
-  if (msg?.imageMessage) return 'image'
-  if (msg?.videoMessage) return 'video'
-  if (msg?.audioMessage) return 'audio'
+  const type = node.imageMessage ? 'image' : node.videoMessage ? 'video' : 'audio'
+  return { type, media, caption: media.caption || '' }
+}
 
-  return null
+function viewOncePayload(found, url) {
+  if (found.type === 'image') return { image: { url }, caption: found.caption }
+  if (found.type === 'video') return { video: { url }, caption: found.caption }
+  return { audio: { url }, ptt: false }
 }
 
 
@@ -371,47 +391,18 @@ kord({
   react: "🔓",
   type: "utilities",
 }, async (m, text) => {
+  let file
   try {
-    if (
-      !m.quoted?.viewOnce &&
-      !m.quoted?.viewOnceMessageV2 &&
-      m.quoted?.mtype !== 'viewOnceMessageV2Extension' &&
-      m.quoted?.mtype !== 'viewOnceMessageV2'
-    ) return await m.send("_*𝌫 Reply To A Viewonce Message*_")
+    const found = viewOnceMedia(m.quoted)
+    console.log("[vv] quoted=" + (m.quoted?.mtype || "none") + " detected=" + (found ? found.type : "none"))
+    if (!found) return await m.send("_*𝌫 Reply To A Viewonce Message*_")
 
-    let mediaObj
-    const type = getQ(m.quoted)
+    // mtype makes the downloader pick the right media kind even when the
+    // quoted media has no usable mimetype.
+    file = await m.client.dlandsave({ ...found.media, mtype: found.type + "Message" })
+    const msg = viewOncePayload(found, file)
 
-    if (m.quoted?.mtype === 'viewOnceMessageV2') {
-      if (type === 'image') mediaObj = m.quoted.message.imageMessage
-      else if (type === 'video') mediaObj = m.quoted.message.videoMessage
-      else if (type === 'audio') mediaObj = m.quoted.message.audioMessage
-    }
-
-    if (!mediaObj) {
-      if (type === 'image') mediaObj = m.quoted.imageMessage || m.quoted.message?.imageMessage
-      else if (type === 'video') mediaObj = m.quoted.videoMessage || m.quoted.message?.videoMessage
-      else if (type === 'audio') mediaObj = m.quoted.audioMessage || m.quoted.message?.audioMessage
-    }
-
-    if (!mediaObj) mediaObj = m.quoted.message || m.quoted
-
-    const damn = await m.client.dlandsave(mediaObj)
-
-    let msg
-
-    if (type === 'image') {
-      msg = { image: { url: damn }, caption: m.quoted.caption || "" }
-    } else if (type === 'video') {
-      msg = { video: { url: damn }, caption: m.quoted.caption || "" }
-    } else if (type === 'audio') {
-      msg = { audio: { url: damn }, ptt: false, caption: m.quoted.caption || "" }
-    } else {
-      await require("fs").promises.unlink(damn)
-      return await m.send("_*Unsupported media type*_")
-    }
-
-    let target = text.trim()
+    let target = (text || "").trim()
     let sendTo = m.chat
 
     if (target === 'chat') {
@@ -424,10 +415,17 @@ kord({
       sendTo = target
     }
 
-    await m.client.sendMessage(sendTo, msg, { quoted: m })
-    await require("fs").promises.unlink(damn)
+    try {
+      await m.client.sendMessage(sendTo, msg, { quoted: m })
+    } catch (quoteErr) {
+      console.error("vv plugin quoted send failed, retrying plain:", quoteErr.message)
+      await m.client.sendMessage(sendTo, msg)
+    }
   } catch (err) {
     console.error("vv plugin", err)
+    await m.send("_*⚠ Could not open that view once:*_\n" + (err.message || err)).catch(() => {})
+  } finally {
+    if (file) await require("fs").promises.unlink(file).catch(() => {})
   }
 })
 
@@ -437,47 +435,17 @@ kord({
   fromMe: true,
 }, async (m, text) => {
   try {
-    if (text.toLowerCase().includes(config().VV_CMD)) {
-      if (
-        !m.quoted?.viewOnce &&
-        !m.quoted?.viewOnceMessageV2 &&
-        m.quoted?.mtype !== "viewOnceMessageV2Extension" &&
-        m.quoted?.mtype !== "viewOnceMessageV2"
-      ) return
+    const needle = String(config().VV_CMD || "").toLowerCase()
+    if (!needle || !String(text || "").toLowerCase().includes(needle)) return
 
-      let mediaObj
-      const type = getQ(m.quoted)
+    const found = viewOnceMedia(m.quoted)
+    if (!found) return
 
-      if (m.quoted?.mtype === 'viewOnceMessageV2') {
-        if (type === 'image') mediaObj = m.quoted.message.imageMessage
-        else if (type === 'video') mediaObj = m.quoted.message.videoMessage
-        else if (type === 'audio') mediaObj = m.quoted.message.audioMessage
-      }
-
-      if (!mediaObj) {
-        if (type === 'image') mediaObj = m.quoted.imageMessage || m.quoted.message?.imageMessage
-        else if (type === 'video') mediaObj = m.quoted.videoMessage || m.quoted.message?.videoMessage
-        else if (type === 'audio') mediaObj = m.quoted.audioMessage || m.quoted.message?.audioMessage
-      }
-
-      if (!mediaObj) mediaObj = m.quoted.message || m.quoted
-
-      const damn = await m.client.dlandsave(mediaObj)
-      let msg
-
-      if (type === 'image') {
-        msg = { image: { url: damn }, caption: m.quoted.caption || "" }
-      } else if (type === 'video') {
-        msg = { video: { url: damn }, caption: m.quoted.caption || "" }
-      } else if (type === 'audio') {
-        msg = { audio: { url: damn }, ptt: false, caption: m.quoted.caption || "" }
-      } else {
-        await require("fs").promises.unlink(damn)
-        return
-      }
-
-      await m.client.sendMessage(m.ownerJid, msg, { quoted: m.data })
-      await require("fs").promises.unlink(damn)
+    const damn = await m.client.dlandsave({ ...found.media, mtype: found.type + "Message" })
+    try {
+      await m.client.sendMessage(m.ownerJid, viewOncePayload(found, damn), { quoted: m })
+    } finally {
+      await require("fs").promises.unlink(damn).catch(() => {})
     }
   } catch (e) {
     console.error("Error in vv", e)
