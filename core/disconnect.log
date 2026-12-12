@@ -1,0 +1,54 @@
+
+[2026-12-01T12:37:25.059Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-01T12:37:25.057Z"
+}
+
+==============================
+
+[2026-12-01T12:37:33.005Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-01T12:37:33.005Z"
+}
+
+==============================
+
+[2026-12-01T12:37:40.954Z] CONNECTION CLOSED
+Reason: Cannot read properties of undefined (reading 'public')
+Status Code: N/A
+Stack Trace:
+TypeError: Cannot read properties of undefined (reading 'public')
+    at Object.processHandshake (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Utils/noise-handler.js:164:45)
+    at validateConnection (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:318:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async WebSocketClient.<anonymous> (file:///home/king-dav/Documents/muna/node_modules/baileys/lib/Socket/socket.js:682:13)
+
+Raw Disconnect Data:
+{
+  "error": {},
+  "date": "2026-12-01T12:37:40.954Z"
+}
+
+==============================

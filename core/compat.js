@@ -9,6 +9,7 @@
  */
 
 const axios = require('axios')
+const { WordChainGame } = require('./handler/wcg')
 
 /**
  * True when a URL points at an image/video/sticker file.
@@ -33,4 +34,5 @@ async function getJson(url, options) {
 module.exports = {
   isMediaURL,
   getJson,
+  WCG: WordChainGame,
 }
