@@ -417,7 +417,7 @@ kord({
   try {
     // The user asked for this media explicitly, so do not insist on the
     // viewOnce flag: WhatsApp strips it from many quoted messages.
-    const found = viewOnceMedia(m.quoted, false)
+    let found = viewOnceMedia(m.quoted, false)
     console.log("[vv] quoted=" + (m.quoted?.mtype || "none") +
       " viewOnce=" + (m.quoted?.viewOnce === true) +
       " keys=" + (m.quoted ? Object.keys(m.quoted).slice(0, 12).join("|") : "") +
@@ -426,7 +426,20 @@ kord({
 
     // mtype makes the downloader pick the right media kind even when the
     // quoted media has no usable mimetype.
-    file = await m.client.dlandsave({ ...found.media, mtype: found.type + "Message" })
+    try {
+      file = await m.client.dlandsave({ ...found.media, mtype: found.type + "Message" })
+    } catch (directErr) {
+      // The quoted snapshot can be stripped of its media keys. Fall back to
+      // the original message, which the bot stored when it arrived.
+      console.error("[vv] quoted download failed, trying stored message:", directErr.message)
+      const loadOriginal = m.getQuotedObj || m.getQuotedMessage
+      const original = typeof loadOriginal === "function" ? await loadOriginal.call(m) : null
+      const alt = original && viewOnceMedia(original, false)
+      if (!alt) throw directErr
+      found = alt
+      file = await m.client.dlandsave({ ...alt.media, mtype: alt.type + "Message" })
+    }
+
     const msg = viewOncePayload(found, file)
 
     let target = (text || "").trim()
