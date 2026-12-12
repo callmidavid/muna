@@ -88,6 +88,12 @@ To run it under PM2:
 npx pm2 start index.js --name muna
 ```
 
+Run the bot in exactly one place per session. Two copies sharing one
+`SESSION_ID`, such as a local PM2 process and a Render deployment, connect as the
+same device: WhatsApp closes one with `Stream Errored (conflict)` (status 440)
+and messages then fail to decrypt with `Bad MAC`. Stop the extra copy before
+starting another.
+
 ## How the session flow works
 
 1. The bot reads `SESSION_ID` and looks for `core/session/creds.json`.
