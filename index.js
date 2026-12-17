@@ -9,6 +9,39 @@ const run = async () => {
 
     if (!platform.includes("pterodactyl")) {
       const server = http.createServer((req, res) => {
+        const path = (req.url || "/").split("?")[0]
+
+        if (path === "/status") {
+          const socket = global.__munaSocket
+          const stats = global.__munaStats || {}
+          const conn = global.__munaConn || {}
+          const readyState =
+            socket && socket.ws && socket.ws.socket
+              ? socket.ws.socket._readyState
+              : null
+
+          res.writeHead(200, { "Content-Type": "application/json" })
+          res.end(
+            JSON.stringify(
+              {
+                uptimeSeconds: Math.round(process.uptime()),
+                memoryMb: Math.round(process.memoryUsage().rss / 1048576),
+                socket: {
+                  open: readyState === 1,
+                  readyState,
+                  user: socket && socket.user ? socket.user.id : null
+                },
+                connection: conn,
+                messagesSeen: stats.messages || 0,
+                lastMessage: stats.last || null
+              },
+              null,
+              2
+            ) + "\n"
+          )
+          return
+        }
+
         res.writeHead(200, { "Content-Type": "text/plain" })
         res.end("Bot is running\n")
       })

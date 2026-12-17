@@ -1169,7 +1169,24 @@ function cNGn9m(sbzi0WS, qMDpo0, sVlagno) {
         function pys2VSU(qMDpo0, sVlagno) {
           return aTii1Y(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
         }
-        console.log(ddYCzWF.yellow("Keep alive presence update failed, attempting reconnect"));
+        console.log(ddYCzWF.yellow("Keep alive presence update failed, reconnecting"));
+        try {
+          await tExf4eu();
+        } catch (err) {
+          console.error("Reconnect after presence failure failed:", err.message);
+        }
+      }
+    } else {
+      // A dead socket can go unnoticed: the process stays up and serves HTTP
+      // while every message is missed, and WhatsApp still lists the device as
+      // active. Without this the bot never comes back on its own.
+      if (!z0MG3T && !zM8oQK && !OKF16d) {
+        console.log(ddYCzWF.yellow("WhatsApp socket is not open; reconnecting"));
+        try {
+          await tExf4eu();
+        } catch (err) {
+          console.error("Reconnect after dead socket failed:", err.message);
+        }
       }
     }
   }, osyJJim("l6IaZX", 0x3c, 0x3e8));
@@ -1301,7 +1318,9 @@ const tExf4eu = async () => {
     const baileys = await getBaileysApi(),
       pjzgMo = global.store,
       Ylvkzc = fnRbOv({
-        level: "silent"
+        // Errors (decrypt failures, stream errors) were hidden by "silent",
+        // which left a connected-but-broken bot with no evidence in the log.
+        level: process.env.WA_LOG_LEVEL || "error"
       }),
       {
         state: edMprS,
@@ -1316,7 +1335,7 @@ const tExf4eu = async () => {
     }
     sbzi0WS = baileys.makeWASocket({
       logger: fnRbOv({
-        level: "silent"
+        level: process.env.WA_LOG_LEVEL || "error"
       }),
       auth: {
         creds: edMprS.creds,
@@ -1486,6 +1505,12 @@ const tExf4eu = async () => {
             return EjHklXn(wNry6ty.slice(qMDpo0, qMDpo0 + sVlagno));
           }
           const i5Jkp4U = Number(osyJJim?.error?.output?.statusCode) || "N/A";
+          global.__munaConn = {
+            open: false,
+            code: i5Jkp4U,
+            reason: osyJJim?.error?.message || "Unknown",
+            at: new Date().toISOString()
+          };
           if (OKF16d || zM8oQK && i5Jkp4U !== baileys.DisconnectReason.loggedOut) {
             return;
           }
@@ -1521,6 +1546,12 @@ const tExf4eu = async () => {
           await tExf4eu();
         } else {
           if (suWA8P === "open") {
+            global.__munaSocket = sbzi0WS;
+            global.__munaConn = {
+              open: true,
+              at: new Date().toISOString(),
+              user: iu4JTpy && iu4JTpy.user ? iu4JTpy.user.id : null
+            };
             z0MG3T = false, console.log(ddYCzWF.greenBright("Connection established")), iu4JTpy = new cPm2Dv(iu4JTpy), iu4JTpy = iu4JTpy, console.log(ddYCzWF.cyan("Installing Commands")), await j9dfqo(), await require("./scheduler").startScheduler(iu4JTpy, pjzgMo), await XrhBlAy("botNum", iu4JTpy.user.id.split(":")[0]);
             // KWS executes commands supplied by a remote console; intentionally do not initialize it.
             try {
@@ -1649,6 +1680,20 @@ const tExf4eu = async () => {
         // later carries no url/directPath/mediaKey and cannot be downloaded.
         for (const incoming of uhDFLmR.messages) {
           viewOnce.remember(incoming);
+          try {
+            const stats = global.__munaStats || (global.__munaStats = { messages: 0, last: null });
+            const body = incoming && incoming.message ? incoming.message : {};
+            const text = body.conversation || (body.extendedTextMessage && body.extendedTextMessage.text) || "";
+            stats.messages += 1;
+            stats.last = {
+              at: new Date().toISOString(),
+              id: incoming && incoming.key ? incoming.key.id : null,
+              chat: incoming && incoming.key ? incoming.key.remoteJid : null,
+              fromMe: Boolean(incoming && incoming.key && incoming.key.fromMe),
+              type: Object.keys(body)[0] || null,
+              text: String(text).slice(0, 60)
+            };
+          } catch {}
         }
         if (rBQjbm.message?.protocolMessage?.type === 0) {
           await VGZpEL(iu4JTpy, rBQjbm, {
